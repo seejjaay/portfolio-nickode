@@ -82,7 +82,7 @@ export function ProjectCarousel({ projects, active, onGo, ref }: Props) {
           style={{ width: CARD.w, height: CARD.h }}
         >
           <div className="lp-card-art">
-            {coverOf(p) && <Image src={coverOf(p)} alt="" fill sizes={`${CARD.w}px`} draggable={false} className="object-cover object-top" />}
+            {coverOf(p) && <Image src={coverOf(p)} alt={`${p.title} screenshot`} fill sizes={`${CARD.w}px`} draggable={false} className="object-cover object-top" />}
           </div>
           {!coverOf(p) &&
             RINGS.map((d) => (

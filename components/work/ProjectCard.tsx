@@ -27,7 +27,7 @@ export function ProjectCard({
     >
       <div aria-hidden className="absolute inset-0 overflow-hidden">
         {coverOf(p) ? (
-          <Image src={coverOf(p)} alt="" fill sizes="(min-width: 900px) 600px, 100vw" className="object-cover object-top transition-transform duration-500 ease-brand group-hover:scale-[1.03]" />
+          <Image src={coverOf(p)} alt={`${p.title} screenshot`} fill sizes="(min-width: 900px) 600px, 100vw" className="object-cover object-top transition-transform duration-500 ease-brand group-hover:scale-[1.03]" />
         ) : (
           RINGS.map((d) => (
             <span

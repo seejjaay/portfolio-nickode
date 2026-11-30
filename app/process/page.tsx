@@ -5,13 +5,25 @@ import { ProcessHeader } from "@/components/process/ProcessHeader";
 import { StepList } from "@/components/process/StepList";
 import { Reveal } from "@/components/ui/Reveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { site } from "@/content/site";
 
 /* How we could work (DESIGN.md 8.1): one static page. Sections sit 96px apart,
    as on Project Detail. */
+const description =
+  "How a freelance project with NICK.ODE could run, from the first conversation to the handover, and where it is tracked in MilePlan.";
+
 export const metadata: Metadata = {
-  title: "How we could work — NICK.ODE",
-  description:
-    "How a freelance project with NICK.ODE could run, from the first conversation to the handover, and where it is tracked in MilePlan.",
+  title: "How we could work",
+  description,
+  alternates: { canonical: "/process" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: `How we could work | ${site.name}`,
+    description,
+    url: "/process",
+  },
+  twitter: { card: "summary_large_image", title: `How we could work | ${site.name}`, description },
 };
 
 export default function ProcessPage() {

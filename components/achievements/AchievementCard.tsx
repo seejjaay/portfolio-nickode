@@ -27,7 +27,7 @@ function Body({ a, fill }: { a: Achievement; fill?: boolean }) {
       {a.thumb ? (
         <Image
           src={a.thumb}
-          alt=""
+          alt={`${a.title} certificate`}
           width={80}
           height={80}
           unoptimized

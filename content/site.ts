@@ -3,6 +3,13 @@
 export const site = {
   name: "NICK.ODE",
   role: "Full Stack Developer",
+  /* SEO. Canonical is the non-www host; point www at it with a redirect in the
+     Vercel domain settings. */
+  url: "https://cjnickode.com",
+  author: "CJ Nicko Rosales",
+  title: "CJ Nicko Rosales (NICK.ODE) | Full Stack Developer in Batangas, PH",
+  description:
+    "Portfolio of CJ Nicko Rosales, a full stack developer in Batangas, Philippines. Websites, apps and software built end to end, with case studies, certificates and experience.",
 } as const;
 
 /* Titles divider (DESIGN.md 7.3): job titles, certifications and awards.
