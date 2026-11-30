@@ -6,6 +6,8 @@ export const site = {
   /* SEO. Canonical is the non-www host; point www at it with a redirect in the
      Vercel domain settings. */
   url: "https://cjnickode.com",
+  /* Google Tag Manager container (loaded once in app/layout.tsx, production only). */
+  gtmId: "GTM-T9CZZNKH",
   author: "CJ Nicko Rosales",
   title: "CJ Nicko Rosales (NICK.ODE) | Full Stack Developer in Batangas, PH",
   description:

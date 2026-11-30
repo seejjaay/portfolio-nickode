@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Oswald, Source_Serif_4 } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { ScrollProvider } from "@/components/ScrollProvider";
@@ -69,6 +70,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* Browser extensions (ColorZilla's cz-shortcut-listen, Grammarly, etc.)
           stamp attributes on <body> before React hydrates. */}
       <body id="top" suppressHydrationWarning>
+        {/* Google Tag Manager: once, here, so every page gets it. Production only,
+            so local and preview traffic stay out of the stats. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script id="gtm" strategy="afterInteractive">
+              {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${site.gtmId}');`}
+            </Script>
+            <noscript>
+              <iframe
+                src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`}
+                height="0"
+                width="0"
+                style={{ display: "none", visibility: "hidden" }}
+              />
+            </noscript>
+          </>
+        )}
         <ScrollProvider />
         <Intro />
         <SpaceBackground />
