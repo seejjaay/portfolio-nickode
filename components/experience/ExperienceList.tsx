@@ -107,7 +107,7 @@ function RoleItem({
           {role.logo && (
             <Image
               src={role.logo}
-              alt=""
+              alt={`${role.company} logo`}
               width={64}
               height={64}
               unoptimized

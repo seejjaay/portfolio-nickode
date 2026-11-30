@@ -11,6 +11,7 @@ import { VideoPlayer } from "@/components/project/VideoPlayer";
 import { Reveal } from "@/components/ui/Reveal";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { projects } from "@/content/projects";
+import { site } from "@/content/site";
 
 /* Project Detail (DESIGN.md 8, Figma 15:2 dark / 59:1255 light): one static page
    per project in content/projects.ts. Sections sit 96px apart. */
@@ -23,7 +24,29 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: `${project.title} — NICK.ODE`, description: project.summary } : {};
+  if (!project) return {};
+  const title = `${project.title}: ${project.category.toLowerCase()} case study`;
+  const path = `/projects/${project.slug}`;
+  const image = project.cover ?? project.screenshots[0]?.src;
+  return {
+    title,
+    description: project.summary,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      siteName: site.name,
+      title: `${title} | ${site.name}`,
+      description: project.summary,
+      url: path,
+      ...(image && { images: [{ url: image, alt: `${project.title} screenshot` }] }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${site.name}`,
+      description: project.summary,
+      ...(image && { images: [image] }),
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {

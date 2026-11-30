@@ -5,6 +5,7 @@ import { Nav } from "@/components/Nav";
 import { ScrollProvider } from "@/components/ScrollProvider";
 import { SpaceBackground } from "@/components/SpaceBackground";
 import { Intro } from "@/components/intro/Intro";
+import { site } from "@/content/site";
 import { introInitScript } from "@/lib/intro";
 import { scrollInitScript } from "@/lib/scroll";
 import { themeInitScript } from "@/lib/theme";
@@ -25,9 +26,29 @@ const sourceSerif = Source_Serif_4({
   display: "swap",
 });
 
+/* Child pages set `title` and `alternates.canonical` themselves; the title
+   template adds the brand and openGraph/twitter images come from
+   opengraph-image.tsx unless a page overrides them. */
 export const metadata: Metadata = {
-  title: "NICK.ODE",
-  description: "Portfolio of NICK.ODE.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.author, url: site.url }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    url: "/",
+    locale: "en_PH",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

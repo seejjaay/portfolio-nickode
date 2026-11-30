@@ -43,7 +43,7 @@ const Card = ({
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={shot.src}
-        alt=""
+        alt={shot.caption}
         loading="lazy"
         className="absolute inset-0 size-full object-cover"
       />
