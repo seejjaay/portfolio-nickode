@@ -7,7 +7,6 @@ import { site } from "@/content/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/process`, changeFrequency: "yearly", priority: 0.5 },
     ...projects.map((p) => ({
       url: `${site.url}/projects/${p.slug}`,
       changeFrequency: "yearly" as const,
