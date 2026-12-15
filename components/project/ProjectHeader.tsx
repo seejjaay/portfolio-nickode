@@ -27,6 +27,11 @@ export function ProjectHeader({ project }: { project: Project }) {
         {project.title}
       </h1>
       <p data-enter="" style={{ "--i": 3 } as React.CSSProperties} className="mt-7 max-w-[760px] font-body text-[20px] leading-[1.7] text-text-2">{project.summary}</p>
+      {project.demo && (
+        <p data-enter="" style={{ "--i": 3 } as React.CSSProperties} className="mb-8 mt-5 max-w-[760px] border-l-2 border-border-strong pl-4 font-body text-[16px] leading-[1.6] text-text-2">
+          Demo project. This is not the official website of any existing business. It is a personal project made only to show my work.
+        </p>
+      )}
 
       <dl data-enter="" style={{ "--i": 4 } as React.CSSProperties} className="mt-[2px] flex flex-wrap gap-x-[72px] gap-y-4">
         {[
