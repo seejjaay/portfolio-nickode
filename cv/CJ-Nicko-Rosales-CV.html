@@ -16,18 +16,18 @@
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     margin: 0;
-    padding: 13mm 15mm 10mm;
+    padding: 10mm 14mm 8mm;
     font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
-    font-size: 8.8pt;
-    line-height: 1.34;
+    font-size: 8.4pt;
+    line-height: 1.3;
     color: #222;
   }
   header { padding-bottom: 7px; }
   h1 { margin: 0; font-size: 21pt; font-weight: 700; letter-spacing: .01em; line-height: 1.1; color: #111; }
-  .contact { margin-top: 4px; font-size: 8.8pt; color: #444; }
+  .contact { margin-top: 3px; font-size: 8.4pt; color: #444; }
   .contact span + span::before { content: "\00b7"; margin: 0 7px; color: #999; }
   h2 {
-    margin: 9px 0 4px;
+    margin: 7px 0 3px;
     padding-bottom: 2px;
     border-bottom: .75pt solid #bbb;
     font-size: 8.4pt;
@@ -38,7 +38,7 @@
     break-after: avoid;
   }
   p { margin: 0; }
-  .item { margin-bottom: 4.5px; break-inside: avoid; }
+  .item { margin-bottom: 3.5px; break-inside: avoid; }
   .row { display: flex; justify-content: space-between; gap: 12px; }
   .t { font-weight: 700; color: #111; }
   .d { flex: none; color: #555; }
@@ -60,7 +60,7 @@
 </header>
 
 <h2>Summary</h2>
-<p>Computer Science student and full-stack developer who builds websites, applications and software, with experience in data handling, automation and AI-assisted development. 3rd Runner Up at the InterCICSkwela Hackathon 2026; Microsoft Student Ambassador and DysrupIT AI Labs mentee with a foundation in back-end development, cloud and SQL.</p>
+<p>Freelance full-stack developer who builds websites, booking systems, business platforms and workflow automations for small businesses and organizations, taking projects from design and database to deployment. Computer Science student with about two years of experience, 3rd Runner Up at the InterCICSkwela Hackathon 2026, Microsoft Student Ambassador and DysrupIT AI Labs mentee. Available for freelance work.</p>
 
 <h2>Skills</h2>
 <div class="skills">
@@ -73,10 +73,18 @@
 <h2>Experience &amp; Leadership</h2>
 
 <div class="item">
+  <div class="row"><div><span class="t">Freelance Full-Stack Developer</span>, <span class="org">Self-employed</span></div><div class="d">2024 – Present</div></div>
+  <ul>
+    <li>Build responsive websites, booking and ordering systems, admin dashboards and custom business platforms, from UI design and database schema to deployment on Vercel.</li>
+    <li>Automate repetitive workflows with UiPath and scripts; design databases and data models in SQL (Supabase, PostgreSQL) with role-based access and row-level security.</li>
+    <li>Work to a written scope, milestones and a published price list, so clients know what is included, what it costs and when it ships.</li>
+  </ul>
+</div>
+
+<div class="item">
   <div class="row"><div><span class="t">ITEQs Manager</span>, <span class="org">DLSL Junior Philippines Computer Society (JPCS)</span></div><div class="d">2026 – Present</div></div>
   <ul>
-    <li>Design, build and maintain software applications supporting the organization's projects and operations.</li>
-    <li>Plan and manage JPCS events and projects, working with officers and committees on technical solutions.</li>
+    <li>Design, build and maintain software for the organization's projects and operations; plan JPCS events with officers and committees.</li>
   </ul>
 </div>
 
@@ -90,15 +98,14 @@
 <div class="item">
   <div class="row"><div><span class="t">Devcon Volunteer</span>, <span class="org">Devcon Manila</span></div><div class="d">2026 – Present</div></div>
   <ul>
-    <li>Backend Development Volunteer for community projects; supported initiatives including the “Code Smarter: Modern Software Development with AI” webinar.</li>
+    <li>Backend Development Volunteer for community projects and the “Code Smarter: Modern Software Development with AI” webinar.</li>
   </ul>
 </div>
 
 <div class="item">
   <div class="row"><div><span class="t">Computer Science Program Coordinator</span>, <span class="org">DLSL Student Government, CITE Council</span></div><div class="d">2025 – 2026</div></div>
   <ul>
-    <li>Assisted Computer Science students with academic and administrative concerns and helped run CITE events.</li>
-    <li>Event Head for the “ArduiEvolution” Arduino Workshop and Seminar, overseeing planning and day-of execution.</li>
+    <li>Assisted Computer Science students with academic concerns; Event Head for the “ArduiEvolution” Arduino Workshop and Seminar.</li>
   </ul>
 </div>
 
@@ -106,29 +113,41 @@
   <div class="row"><div><span class="t">Earlier roles:</span> Manpower Officer, <span class="org">Red Cross Youth</span>; Intelligence Officer, <span class="org">Aerospace Cadets of the Philippines</span> (Holy Trinity School of Padre Garcia)</div><div class="d">2021 – 2024</div></div>
 </div>
 
-<h2>Projects</h2>
+<h2>Selected Projects</h2>
+
+<div class="item">
+  <div class="t">Brightside Dental <span class="tech">(Next.js, TypeScript, Supabase, Realtime) · personal demo</span></div>
+  <ul>
+    <li>Booking site for a small clinic: patients book without an account, staff manage bookings live from an admin panel with email notifications.</li>
+    <li>A locked database function rejects double and out-of-hours bookings server-side; row-level security keeps patient data staff-only.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="t">Casa Ámbar <span class="tech">(Next.js, TypeScript, Supabase-ready, Playwright) · personal demo</span></div>
+  <ul>
+    <li>Hotel website and reservation system with live availability and pricing, guest accounts and a staff dashboard (occupancy calendar, rates, CSV reports, roles).</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="t">B-Power Apparel and LB Apparel <span class="tech">(Next.js, TypeScript, Tailwind CSS) · personal demos</span></div>
+  <ul>
+    <li>Two showcase sites for custom apparel makers with scroll-driven layouts, a product switcher, a size chart and a quote-first inquiry form; built solo in one to three days each.</li>
+  </ul>
+</div>
 
 <div class="item">
   <div class="t">JPCS Website <span class="tech">(Next.js, TypeScript, Tailwind CSS, Supabase)</span></div>
   <ul>
-    <li>Official site of the JPCS chapter at DLSL with an events carousel, calendar, gallery, projects and programs pages, and a protected admin panel for officers.</li>
-    <li>Replaced the in-memory placeholder with a Supabase backend: Postgres with row-level security, auth for the admin panel, storage for images and a contact form inbox.</li>
+    <li>Official site of the JPCS chapter at DLSL with an events calendar, gallery and a protected admin panel on Supabase (Postgres with row-level security, auth, storage).</li>
   </ul>
 </div>
 
 <div class="item">
-  <div class="t">Lokal.MD <span class="tech">(Python, Streamlit, Ollama, SQLite)</span></div>
+  <div class="t">Lokal.MD <span class="tech">(Python, Streamlit, Ollama, SQLite)</span> · VeriFund PH <span class="tech">(Next.js, TypeScript)</span></div>
   <ul>
-    <li>Offline clinical documentation and medication-safety workstation for rural health units, built with a team of three at the AppBuildersPH Hackathon 2026.</li>
-    <li>Local Whisper transcribes Taglish speech, a local Ollama model drafts SOAP notes, and a rules engine checks contraindications, allergies and dosages; 94 passing tests.</li>
-  </ul>
-</div>
-
-<div class="item">
-  <div class="t">VeriFund PH <span class="tech">(Next.js, TypeScript, Tailwind CSS, Vercel)</span></div>
-  <ul>
-    <li>Aid distribution platform to cut ghost beneficiaries and duplicate claims: Citizen Portal with QR identity, mobile-first Field Console and Management dashboard.</li>
-    <li>Built with a team of four at the Batang Techno · InterCICSkwela Hackathon 2026 (3rd Runner Up).</li>
+    <li>Hackathon builds with teams: an offline clinical-notes and medication-safety workstation (AppBuildersPH 2026) and an aid distribution platform against ghost beneficiaries (InterCICSkwela 2026, 3rd Runner Up).</li>
   </ul>
 </div>
 
@@ -141,9 +160,8 @@
 
 <h2>Achievements &amp; Participation</h2>
 <div class="lines">
-  <p><span class="t">Hackathons &amp; competitions:</span> InterCICSkwela V2.0 (3rd Runner Up), AppBuildersPH, Pandesal.DEV Wackathon, SIKAPTALA Hackathon, GCash Ideathon, Founding.dev Design Hackathon (2026); Old St. Hackathon, JPCS IQnnect Quiz Bee (1st Place), SIKAPTALA Java Skills, National IT Skills Competition in Java (2025)</p>
+  <p><span class="t">Hackathons &amp; competitions:</span> InterCICSkwela V2.0 (3rd Runner Up), AppBuildersPH, Pandesal.DEV Wackathon, SIKAPTALA, GCash Ideathon, Founding.dev (2026); Old St. Hackathon, JPCS IQnnect Quiz Bee (1st Place), National IT Skills Competition in Java (2025)</p>
   <p><span class="t">Recognition:</span> Microsoft Student Ambassador (2026); DataCamp Scholarship (2025, 2026); 2nd and 3rd Honor Awardee, De La Salle Lipa (2024 – 2025)</p>
-  <p><span class="t">Events:</span> DysrupIT Connecting Innovators, Builders &amp; Future Leaders (2026); JPCS UpTech and Masterclass 101 (2025)</p>
 </div>
 
 <h2>Education</h2>
