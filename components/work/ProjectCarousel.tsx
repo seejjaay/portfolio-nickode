@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useImperativeHandle, useRef, type PointerEvent, type Ref } from "react";
 import { coverOf, type Project } from "@/content/projects";
 import { applyPosition, CARD } from "@/lib/carousel";
+import { CardVideo } from "./CardVideo";
 
 /* Project carousel on the laptop screen (DESIGN.md 7.4, Figma 33:71). Sized in
    Figma pixels for the 972x597 display; the laptop's zoom scales it. The parent
@@ -83,6 +84,7 @@ export function ProjectCarousel({ projects, active, onGo, ref }: Props) {
         >
           <div className="lp-card-art">
             {coverOf(p) && <Image src={coverOf(p)} alt={`${p.title} screenshot`} fill sizes={`${CARD.w}px`} draggable={false} className="object-cover object-top" />}
+            <CardVideo src={p.video.src} active={i === active} />
           </div>
           {!coverOf(p) &&
             RINGS.map((d) => (
