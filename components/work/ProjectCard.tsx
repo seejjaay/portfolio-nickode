@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { coverOf, type Project } from "@/content/projects";
+import { CardVideo } from "./CardVideo";
 
 /* One project card (the carousel's look, for narrow screens): cover (rings if none),
    index, category, title and a VIEW PROJECT link. Used by the plain list (reduced
@@ -12,10 +13,12 @@ export function ProjectCard({
   project: p,
   className = "h-[280px]",
   tabIndex,
+  playVideo,
 }: {
   project: Project;
   className?: string;
   tabIndex?: number;
+  playVideo?: boolean; // set by the pop-out stack: true for the active card; unset (no video) in the plain list
 }) {
   return (
     <Link
@@ -37,6 +40,7 @@ export function ProjectCard({
             />
           ))
         )}
+        {playVideo !== undefined && <CardVideo src={p.video.src} active={playVideo} />}
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[color-mix(in_srgb,var(--bg)_85%,transparent)] to-transparent" />
       <span className="absolute left-5 top-5 font-display text-[14px] font-medium leading-none tracking-[0.12em] text-text-2">{pad(p.index)}</span>

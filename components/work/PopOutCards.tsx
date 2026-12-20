@@ -34,7 +34,7 @@ export function PopOutCards({ projects, active, onGo }: Props) {
       <ul className="lp-pop-stack">
         {projects.map((p, i) => (
           <li key={p.slug} data-pop aria-roledescription="slide" aria-label={`${i + 1} of ${projects.length}: ${p.title}`}>
-            <ProjectCard project={p} className="h-full" tabIndex={i === active ? 0 : -1} />
+            <ProjectCard project={p} className="h-full" tabIndex={i === active ? 0 : -1} playVideo={i === active} />
           </li>
         ))}
       </ul>
