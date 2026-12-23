@@ -9,9 +9,9 @@ import { LIMITS, validateContact, type ContactErrors, type ContactFields } from 
    fill-time check catch simple bots; the route repeats every check. */
 type Status = "idle" | "sending" | "sent" | "error";
 
-const labelCls = "block font-display text-[12px] font-normal uppercase leading-[1.5] tracking-[0.18em] text-text-muted";
+const labelCls = "block font-display text-label font-normal uppercase leading-[1.5] tracking-[0.18em] text-text-muted";
 const fieldCls =
-  "block w-full resize-none rounded-none border-0 border-b border-border-strong bg-transparent font-body text-[16.5px] leading-[29px] text-text outline-none transition-colors duration-300 placeholder:text-text-muted focus:border-text aria-invalid:border-text";
+  "block w-full resize-none rounded-none border-0 border-b border-border-strong bg-transparent font-body text-body max-md:text-[1.163rem] leading-[29px] text-text outline-none transition-colors duration-300 placeholder:text-text-muted focus:border-text aria-invalid:border-text";
 
 export function ContactForm({ email }: { email: string }) {
   const [fields, setFields] = useState<ContactFields>({ name: "", email: "", message: "" });
@@ -73,15 +73,15 @@ export function ContactForm({ email }: { email: string }) {
   if (status === "sent") {
     return (
       <div role="status" className="flex min-h-[320px] max-w-[552px] flex-col items-start justify-center gap-6">
-        <p className="font-display text-[clamp(28px,3vw,40px)] font-medium uppercase leading-[1.2] tracking-[0.02em] text-text">Message sent</p>
-        <p className="font-body text-[20px] leading-[1.7] text-text-2">Thanks for reaching out. I will get back to you within a couple of days.</p>
+        <p className="font-display text-feature font-medium uppercase leading-[1.2] tracking-[0.02em] text-text">Message sent</p>
+        <p className="font-body text-body leading-[1.7] text-text-2">Thanks for reaching out. I will get back to you within a couple of days.</p>
         <button
           type="button"
           onClick={() => {
             setStatus("idle");
             opened.current = Date.now();
           }}
-          className="font-display text-[14px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text underline underline-offset-[6px] transition-opacity duration-300 hover:opacity-70"
+          className="font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text underline underline-offset-[6px] transition-opacity duration-300 hover:opacity-70"
         >
           SEND ANOTHER
         </button>
@@ -91,7 +91,7 @@ export function ContactForm({ email }: { email: string }) {
 
   const err = (k: keyof ContactFields) =>
     errors[k] ? (
-      <p id={`contact-${k}-error`} role="alert" className="absolute left-0 top-full mt-[6px] font-body text-[14px] leading-[1.3] text-text">
+      <p id={`contact-${k}-error`} role="alert" className="absolute left-0 top-full mt-[6px] font-body text-label leading-[1.3] text-text">
         {errors[k]}
       </p>
     ) : null;
@@ -171,13 +171,13 @@ export function ContactForm({ email }: { email: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex h-14 items-center gap-[10px] rounded-control bg-text px-9 font-display text-[14px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-inverse transition-[transform,box-shadow,opacity] duration-300 ease-brand enabled:hover:-translate-y-0.5 enabled:hover:shadow-[0_8px_24px_color-mix(in_srgb,var(--text)_20%,transparent)] disabled:opacity-60 motion-reduce:transition-none"
+          className="inline-flex h-14 items-center gap-[10px] rounded-control bg-text px-9 font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-inverse transition-[transform,box-shadow,opacity] duration-300 ease-brand enabled:hover:-translate-y-0.5 enabled:hover:shadow-[0_8px_24px_color-mix(in_srgb,var(--text)_20%,transparent)] disabled:opacity-60 motion-reduce:transition-none"
         >
           {status === "sending" ? "SENDING…" : "SEND MESSAGE"}
           {status !== "sending" && <MaskIcon name="arrow-right" width={16} />}
         </button>
         {status === "error" && (
-          <p role="alert" className="max-w-[320px] font-body text-[15px] leading-[1.5] text-text-2">
+          <p role="alert" className="max-w-[320px] font-body text-body leading-[1.5] text-text-2">
             {note}
             {fallback && (
               <>

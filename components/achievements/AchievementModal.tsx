@@ -99,7 +99,7 @@ function ModalPanel({
           {a.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-control border border-border-strong px-3 py-[7px] font-display text-[11px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-2"
+              className="rounded-control border border-border-strong px-3 py-[7px] font-display text-[0.799rem] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-2"
             >
               {tag}
             </span>
@@ -107,17 +107,17 @@ function ModalPanel({
         </div>
         <h2
           id={titleId}
-          className="font-display text-[34px] font-medium uppercase leading-[1.1] tracking-[0.04em] text-text max-lg:text-[28px]"
+          className="font-display text-feature font-medium uppercase leading-[1.1] tracking-[0.04em] text-text max-lg:text-card"
         >
           {a.title}
         </h2>
         <dl className="grid w-full grid-cols-2 gap-x-6 gap-y-[18px]">
           {detailsFor(a).map(({ label, value }) => (
             <div key={label} className="flex min-w-0 flex-col gap-[6px]">
-              <dt className="font-display text-[10px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+              <dt className="font-display text-[0.727rem] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
                 {label}
               </dt>
-              <dd className="text-[16px] leading-[1.7] text-text">{value}</dd>
+              <dd className="text-body leading-[1.7] text-text">{value}</dd>
             </div>
           ))}
         </dl>
@@ -125,7 +125,7 @@ function ModalPanel({
         {/* On desktop only the description scrolls, so the verify link and share row
             stay in view. Under 1024px the whole pane scrolls instead. */}
         <div className="achv-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pr-3 max-lg:flex-none max-lg:overflow-visible max-lg:pr-0">
-          <p className="text-[17px] leading-[1.7] text-text-2">{a.description}</p>
+          <p className="text-body leading-[1.7] text-text-2">{a.description}</p>
         </div>
 
         {a.verifyUrl && !isEvent && (
@@ -133,7 +133,7 @@ function ModalPanel({
             href={a.verifyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start font-display text-[14px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text"
+            className="inline-flex items-center gap-2 self-start font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text"
           >
             Verify credential
             <MaskIcon name="arrow-up-right" width={14} />
@@ -141,7 +141,7 @@ function ModalPanel({
         )}
         {(a.posts.linkedin || a.posts.facebook || a.posts.instagram) && (
           <>
-            <p className="font-display text-[10px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+            <p className="font-display text-[0.727rem] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
               {isEvent ? "See the post" : "Shared on"}
             </p>
             <SocialRow a={a} />
@@ -219,7 +219,7 @@ function CertificateSheet({
         <Image src={a.image} alt={`${a.title} certificate`} fill unoptimized className="object-contain" />
       ) : (
         <>
-          <p className="absolute inset-x-0 top-[44px] text-center font-display text-[11px] font-normal uppercase leading-[1.4] tracking-[0.18em]">
+          <p className="absolute inset-x-0 top-[44px] text-center font-display text-[0.799rem] font-normal uppercase leading-[1.4] tracking-[0.18em]">
             Certificate of completion
           </p>
           <p className="absolute inset-x-[40px] top-[84px] text-center font-display text-[28px] font-medium uppercase leading-[1.2] tracking-[0.03em]">
@@ -231,7 +231,7 @@ function CertificateSheet({
             </p>
           )}
           <div className="cert-line absolute left-[60px] top-[270px] h-px w-[200px]" />
-          <p className="absolute left-[60px] top-[280px] font-display text-[10px] font-normal uppercase leading-[1.4] tracking-[0.18em]">
+          <p className="absolute left-[60px] top-[280px] font-display text-[0.727rem] font-normal uppercase leading-[1.4] tracking-[0.18em]">
             Your name
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -278,7 +278,7 @@ function CertificateMedia({ a, onZoom }: { a: Achievement; onZoom: () => void })
           </div>
         </div>
       </button>
-      <p className="absolute inset-x-0 top-[518px] whitespace-pre text-center font-display text-[10px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted max-lg:static">
+      <p className="absolute inset-x-0 top-[518px] whitespace-pre text-center font-display text-[0.727rem] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted max-lg:static">
         <span className="max-lg:hidden">{"CERTIFICATE IMAGE  ·  CLICK TO ZOOM"}</span>
         <span className="lg:hidden">{"CERTIFICATE IMAGE  ·  TAP TO ZOOM"}</span>
       </p>
@@ -346,7 +346,7 @@ function EventMedia({ a }: { a: Achievement }) {
           className="absolute inset-x-0 top-[290px] flex flex-col items-center gap-[10px] text-text-muted max-lg:top-1/2 max-lg:-translate-y-1/2"
         >
           <MaskIcon name="image" width={48} height={38} />
-          <p className="whitespace-pre font-display text-[10px] font-normal uppercase leading-[1.4] tracking-[0.18em]">
+          <p className="whitespace-pre font-display text-[0.727rem] font-normal uppercase leading-[1.4] tracking-[0.18em]">
             {`EVENT PHOTO  ·  ${index + 1} OF ${count}`}
           </p>
         </div>
@@ -354,7 +354,7 @@ function EventMedia({ a }: { a: Achievement }) {
 
       <p
         aria-live="polite"
-        className="absolute left-6 top-6 rounded-[20px] bg-(--overlay-btn) px-[14px] py-2 font-display text-[12px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text max-lg:left-4 max-lg:top-[22px]"
+        className="absolute left-6 top-6 rounded-[20px] bg-(--overlay-btn) px-[14px] py-2 font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text max-lg:left-4 max-lg:top-[22px]"
       >
         {pad(index + 1)} / {pad(count)}
       </p>
@@ -428,7 +428,7 @@ function SocialRow({ a }: { a: Achievement }) {
         href={link(a.posts.linkedin)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-[10px] rounded-control bg-text px-6 py-[14px] font-display text-[13px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-inverse max-lg:basis-full max-lg:justify-center"
+        className="inline-flex items-center gap-[10px] rounded-control bg-text px-6 py-[14px] font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-inverse max-lg:basis-full max-lg:justify-center"
       >
         <MaskIcon name="linkedin" />
         LinkedIn post

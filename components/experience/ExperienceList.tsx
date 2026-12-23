@@ -29,7 +29,7 @@ function RelatedCard({
     <>
       <span className="flex w-full items-center gap-3">
         <span
-          className={`flex items-center rounded-control px-[10px] py-[5px] font-display text-[10px] font-medium uppercase leading-[1.4] tracking-[0.12em] ${
+          className={`flex items-center rounded-control px-[10px] py-[5px] font-display text-[0.727rem] font-medium uppercase leading-[1.4] tracking-[0.12em] ${
             isProject
               ? "bg-text text-text-inverse"
               : "border border-text text-text"
@@ -37,16 +37,16 @@ function RelatedCard({
         >
           {isProject ? "Project" : "Event"}
         </span>
-        <span className="font-display text-[11px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-muted">
+        <span className="font-display text-[0.799rem] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-muted">
           {item.date}
         </span>
         <span className="flex-1" />
         <MaskIcon name="arrow-up-right" width={14} className="text-text" />
       </span>
-      <span className="block w-full font-display text-[20px] font-medium leading-[1.2] tracking-[0.03em] text-text">
+      <span className="block w-full font-display text-lead font-medium leading-[1.2] tracking-[0.03em] text-text">
         {item.title}
       </span>
-      <span className="block w-full text-[14px] leading-[1.7] text-text-2">
+      <span className="block w-full text-label leading-[1.7] text-text-2">
         {item.text}
       </span>
     </>
@@ -101,7 +101,7 @@ function RoleItem({
           onClick={onToggle}
           className="flex w-full cursor-pointer items-center gap-4 px-5 py-5 text-left md:gap-10 md:px-8 md:py-7"
         >
-          <span className="hidden w-[190px] shrink-0 font-display text-[13px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-muted md:block">
+          <span className="hidden w-[190px] shrink-0 font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-muted md:block">
             {role.period}
           </span>
           {role.logo && (
@@ -115,13 +115,13 @@ function RoleItem({
             />
           )}
           <span className="flex min-w-0 flex-1 flex-col gap-[6px]">
-            <span className="block font-display text-[13px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-muted md:hidden">
+            <span className="block font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-muted md:hidden">
               {role.period}
             </span>
-            <span className="block font-display text-[24px] font-medium leading-[1.2] tracking-[0.03em] text-text md:text-[32px]">
+            <span className="block font-display text-lead font-medium leading-[1.2] tracking-[0.03em] text-text md:text-card">
               {role.title}
             </span>
-            <span className="block whitespace-normal text-[15px] italic leading-[1.5] text-text-muted md:whitespace-pre">
+            <span className="block whitespace-normal text-body italic leading-[1.5] text-text-muted md:whitespace-pre">
               {`${role.company}  ·  ${role.location}`}
             </span>
           </span>
@@ -148,14 +148,14 @@ function RoleItem({
         <div className="min-h-0 overflow-hidden">
           <div className="flex flex-col gap-8 px-5 pb-8 pt-2 md:px-8 md:pb-10 lg:flex-row lg:gap-16">
             <div className="flex min-w-0 flex-1 flex-col gap-4">
-              <p className="font-display text-[11px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+              <p className="font-display text-[0.799rem] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
                 What I did
               </p>
               <ul className="flex flex-col gap-4">
                 {role.bullets.map((b) => (
                   <li
                     key={b}
-                    className="flex gap-[0.7em] text-[17px] leading-[1.7] text-text-2"
+                    className="flex gap-[0.7em] text-body leading-[1.7] text-text-2"
                   >
                     <span aria-hidden>—</span>
                     <span>{b}</span>
@@ -165,7 +165,7 @@ function RoleItem({
             </div>
             {role.related.length > 0 && (
               <div className="flex w-full shrink-0 flex-col gap-[14px] lg:w-[480px]">
-                <p className="font-display text-[11px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+                <p className="font-display text-[0.799rem] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
                   Some Projects & events in this role
                 </p>
                 {role.related.map((item) => (

@@ -1,4 +1,4 @@
-/* The tech I use: one logo node each on the "What I use" network (DESIGN.md 7.5).
+/* The tech I use: one logo node each on the tech-stack globe (DESIGN.md 7.5).
    Placeholder list until the real one is supplied (DESIGN.md 13, open decision 4):
    add, remove or reorder freely; the network spreads whatever is here over the
    whole sphere, front and back.

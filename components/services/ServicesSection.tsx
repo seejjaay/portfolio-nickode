@@ -1,19 +1,21 @@
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { projects } from "@/content/projects";
 import { services } from "@/content/services";
-import { ServicesScene } from "./ServicesScene";
+import { ServiceStack } from "./ServiceStack";
 
-/* What I offer (DESIGN.md 7.3.1): the section header, then a pinned scene where
-   a closed folder opens and deals the five services out as a deck of cards. */
+/* What I offer (DESIGN.md 7.3.1): a full-screen title card, then one card per
+   service, each rising over the last. Only the fields a card shows are passed
+   to the client. */
+const items = services.map((service) => {
+  const project = projects.find((p) => p.slug === service.project);
+  if (!project) throw new Error(`services.ts: no project "${service.project}"`);
+  const { slug, title, demo, video } = project;
+  return { service, project: { slug, title, demo, video } };
+});
+
 export function ServicesSection() {
   return (
-    <section id="services" className="-mb-[120px]">
-      {/* The negative margins tuck the pinned stage's empty top (above the closed folder)
-          under the header and its empty bottom (below the open folder) under the next
-          section, so neither shows as a gap. */}
-      <div className="-mb-[124px] pb-14 pt-[72px] max-md:-mb-[200px]">
-        <SectionHeader eyebrow="02 — WHAT I OFFER" title="WHAT CAN I OFFER" />
-      </div>
-      <ServicesScene services={services} />
+    <section id="services" aria-labelledby="services-title">
+      <ServiceStack items={items} />
     </section>
   );
 }

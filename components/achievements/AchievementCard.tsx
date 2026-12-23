@@ -40,13 +40,13 @@ function Body({ a, fill }: { a: Achievement; fill?: boolean }) {
         />
       )}
       <span className={`flex flex-col items-start gap-2 max-md:gap-1 ${fill ? "min-w-0 flex-1" : "w-[260px] max-md:w-[156px]"}`}>
-        <span className="block whitespace-pre-wrap font-display text-[10px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+        <span className="block whitespace-pre-wrap font-display text-[0.727rem] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
           {`${a.kind.toUpperCase()}  ·  ${a.issuer.toUpperCase()}  ·  ${a.year}`}
         </span>
-        <span className="block font-display text-[19px] font-medium leading-[1.2] tracking-[0.03em] text-text max-md:text-[16px]">
+        <span className="block font-display text-lead font-medium leading-[1.2] tracking-[0.03em] text-text max-md:text-body">
           {a.title}
         </span>
-        <span className="block whitespace-pre font-display text-[10px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-2">
+        <span className="block whitespace-pre font-display text-[0.727rem] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-2">
           VIEW DETAILS<span aria-hidden>{"  →"}</span>
         </span>
       </span>
