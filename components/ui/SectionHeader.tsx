@@ -8,13 +8,13 @@ export function SectionHeader({ eyebrow, title, reveal = false }: { eyebrow: str
   return (
     <header className="flex flex-col gap-4 px-[var(--gutter)]">
       <p
-        className="font-display text-[13px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted"
+        className="font-display text-label font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted"
         {...r(true, 0)}
       >
         {eyebrow}
       </p>
       <h2
-        className="font-display text-[clamp(36px,5vw,64px)] font-medium uppercase leading-[1.1] tracking-[0.04em] text-text"
+        className="font-display text-section font-medium uppercase leading-[1.1] tracking-[0.04em] text-text"
         {...r(true, 1)}
       >
         {title}

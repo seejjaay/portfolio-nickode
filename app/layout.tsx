@@ -5,9 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { ScrollProvider } from "@/components/ScrollProvider";
 import { SpaceBackground } from "@/components/SpaceBackground";
-import { Intro } from "@/components/intro/Intro";
 import { site } from "@/content/site";
-import { introInitScript } from "@/lib/intro";
 import { scrollInitScript } from "@/lib/scroll";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
@@ -62,10 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* First, so the intro script below sees the reset scroll position and URL. */}
+        {/* First, so the reset scroll position and URL apply before anything else runs. */}
         <script dangerouslySetInnerHTML={{ __html: scrollInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
       </head>
       {/* Browser extensions (ColorZilla's cz-shortcut-listen, Grammarly, etc.)
           stamp attributes on <body> before React hydrates. */}
@@ -88,7 +85,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </>
         )}
         <ScrollProvider />
-        <Intro />
         <SpaceBackground />
         <Nav />
         <main className="pt-[var(--nav-h)]">{children}</main>

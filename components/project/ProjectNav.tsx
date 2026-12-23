@@ -5,8 +5,8 @@ import type { Project } from "@/content/projects";
 /* Previous / next project (DESIGN.md 8.8, Figma 16:131). The list wraps round, so
    every project has both. */
 export function ProjectNav({ prev, next }: { prev: Project; next: Project }) {
-  const small = "flex items-center gap-[10px] font-display text-[13px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted transition-colors duration-300 group-hover:text-text";
-  const big = "mt-3 block font-display text-[clamp(32px,3.33vw,48px)] font-semibold uppercase leading-[1.1] tracking-[0.01em] text-text";
+  const small = "flex items-center gap-[10px] font-display text-label font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted transition-colors duration-300 group-hover:text-text";
+  const big = "mt-3 block font-display text-feature font-semibold uppercase leading-[1.1] tracking-[0.01em] text-text";
   return (
     <nav aria-label="More projects" data-reveal="" className="mx-[var(--gutter)] flex flex-wrap items-end justify-between gap-8 border-t border-border pb-24 pt-12">
       <Link href={`/projects/${prev.slug}`} className="group">

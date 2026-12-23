@@ -93,7 +93,7 @@ export function VideoPlayer({
         </div>
       )}
 
-      <p className="absolute left-8 top-7 font-display text-[12px] uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+      <p className="absolute left-8 top-7 font-display text-label uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
         {label} · {video.duration}
       </p>
 
@@ -122,7 +122,7 @@ export function VideoPlayer({
           <span className="absolute left-0 h-[3px] bg-text" style={{ width: `${progress * 100}%` }} />
           <span className="absolute size-3 -translate-x-1/2 rounded-full bg-text" style={{ left: `${progress * 100}%` }} />
         </div>
-        <div className="mt-2 flex items-center justify-between font-display text-[12px] leading-[1.4] tracking-[0.06em] text-text-2">
+        <div className="mt-2 flex items-center justify-between font-display text-label leading-[1.4] tracking-[0.06em] text-text-2">
           <span>
             {clock(time)} / {clock(length)}
           </span>

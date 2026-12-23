@@ -55,7 +55,7 @@ const Card = ({
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+8px)] text-text-muted"
       />
     )}
-    <span className="absolute bottom-6 left-6 font-display text-[11px] uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+    <span className="absolute bottom-6 left-6 font-display text-[0.799rem] uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
       {shot.caption}
     </span>
   </button>
@@ -130,7 +130,7 @@ function Lightbox({
             />
           )}
         </div>
-        <div className="mt-4 flex items-center justify-between font-display text-[12px] uppercase leading-[1.4] tracking-[0.18em] text-text-2">
+        <div className="mt-4 flex items-center justify-between font-display text-label uppercase leading-[1.4] tracking-[0.18em] text-text-2">
           <span>{shot?.caption}</span>
           <span aria-live="polite">
             {String(at + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}

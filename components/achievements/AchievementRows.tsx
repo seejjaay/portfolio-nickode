@@ -90,7 +90,7 @@ export function AchievementRows() {
             type="button"
             aria-expanded={!showing}
             onClick={toggle}
-            className="achv-more group inline-flex cursor-pointer items-center gap-[10px] rounded-control border border-border-strong px-7 py-[14px] font-display text-[14px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text transition-colors duration-300 hover:border-text hover:bg-[color-mix(in_srgb,var(--text)_6%,transparent)] max-md:min-h-11"
+            className="achv-more group inline-flex cursor-pointer items-center gap-[10px] rounded-control border border-border-strong px-7 py-[14px] font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text transition-colors duration-300 hover:border-text hover:bg-[color-mix(in_srgb,var(--text)_6%,transparent)] max-md:min-h-11"
           >
             {showing ? "See all" : "Show less"}
             <MaskIcon name={showing ? "chevron-down" : "chevron-up"} width={16} />

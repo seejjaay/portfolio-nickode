@@ -66,25 +66,6 @@ export function jumpScrollBy(dy: number) {
   else window.scrollTo(0, y);
 }
 
-/** True while the page is still moving (a wheel glide, a smooth scroll to a
- *  section, or a native touch fling). */
-export function isScrolling() {
-  return Boolean(lenisInstance?.isScrolling);
-}
-
-/** Collapses the scroll spacer of a CSS-sticky pinned scene once it has finished
- *  playing, so scrolling past it (up or down) costs one screen instead of
- *  several. The page is moved by exactly the height that went away, so nothing
- *  on screen moves. Call it only while the page is at rest (see isScrolling):
- *  a glide to a lower section would otherwise land short. */
-export function collapsePin(track: HTMLElement, stage: HTMLElement) {
-  if (track.classList.contains("is-played")) return;
-  const before = stage.getBoundingClientRect().top;
-  track.classList.add("is-played");
-  jumpScrollBy(stage.getBoundingClientRect().top - before);
-  refreshScroll();
-}
-
 /** Re-measures the page for the smooth scroller and the pinned scenes: call after
  *  the page's size changed under them (a restored route, for example). */
 export function refreshScroll() {
@@ -101,11 +82,6 @@ export function scrollToSection(id: string) {
   scrollToY(Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin));
   return true;
 }
-
-/* How far past the About pin the visitor has scrolled, 0 to 1. The About scene
-   writes it every frame and the dot portrait reads it (no React state, so
-   nothing re-renders while scrolling). */
-export const aboutScroll = { value: 0 };
 
 /* Lenis smooth scroll driven by GSAP's ticker, so ScrollTrigger scenes and
    scrolling share one clock. Skipped under reduced motion (native scroll). */

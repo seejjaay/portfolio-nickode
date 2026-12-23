@@ -18,7 +18,6 @@ export function CardVideo({ src, active }: { src: string; active: boolean }) {
     return !matchMedia("(prefers-reduced-motion: reduce)").matches && !saveData;
   });
   const [inView, setInView] = useState(false);
-  const [open, setOpen] = useState(true); // false while the laptop screen / pop-out card is hidden (inert)
   const [armed, setArmed] = useState(false); // set once, the first time it should play
   const [playing, setPlaying] = useState(false);
 
@@ -28,23 +27,12 @@ export function CardVideo({ src, active }: { src: string; active: boolean }) {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
     io.observe(el);
 
-    // WorkScene marks the screen layer (or a pop-out card) `inert` while it is hidden,
-    // and an invisible element still counts as "in view", so follow that attribute too.
-    const host = el.closest("[data-layer], [data-pop]");
-    let mo: MutationObserver | undefined;
-    if (host) {
-      const sync = () => setOpen(!host.hasAttribute("inert"));
-      sync();
-      mo = new MutationObserver(sync);
-      mo.observe(host, { attributes: true, attributeFilter: ["inert"] });
-    }
     return () => {
       io.disconnect();
-      mo?.disconnect();
     };
   }, []);
 
-  const shouldPlay = allowed && active && inView && open;
+  const shouldPlay = allowed && active && inView;
   if (shouldPlay && !armed) setArmed(true);
 
   useEffect(() => {

@@ -10,7 +10,6 @@ const links = [
   { id: "about", label: "ABOUT" },
   { id: "services", label: "WHAT I OFFER" },
   { id: "work", label: "WHAT I'VE DONE" },
-  { id: "stack", label: "WHAT I USE" },
   { id: "achievements", label: "WHAT I HAVE ACHIEVED" },
   { id: "experience", label: "WHERE I'VE BEEN SO FAR" },
   { id: "contact", label: "CONTACT" },
@@ -82,7 +81,6 @@ export function Nav() {
     const drawer = drawerRef.current!;
     const burger = burgerRef.current!;
     const q = gsap.utils.selector(drawer);
-    let stopWaiting = () => {};
 
     const ctx = gsap.context(() => {
       const [top, mid, bottom] = burger.querySelectorAll("span");
@@ -104,19 +102,12 @@ export function Nav() {
         .fromTo(q("[data-foot]"), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.55);
       tl.current = timeline;
 
-      // The logo and burger settle in on load, or after the intro's handoff.
+      // The logo and burger settle in on load.
       if (!reduced.current) {
-        const settle = () =>
-          gsap.from(header.children, { y: -18, opacity: 0, duration: 0.9, stagger: 0.1, delay: 0.3, ease: "power3.out", clearProps: "transform,opacity" });
-        if (document.documentElement.hasAttribute("data-intro")) {
-          gsap.set(header.children, { opacity: 0 });
-          window.addEventListener("intro-complete", settle, { once: true });
-          stopWaiting = () => window.removeEventListener("intro-complete", settle);
-        } else settle();
+        gsap.from(header.children, { y: -18, opacity: 0, duration: 0.9, stagger: 0.1, delay: 0.3, ease: "power3.out", clearProps: "transform,opacity" });
       }
     });
     return () => {
-      stopWaiting();
       ctx.revert();
       tl.current = null;
     };
@@ -161,7 +152,7 @@ export function Nav() {
             scrollToY(0);
             history.replaceState(null, "", "/");
           }}
-          className="nav-chip nav-chip-logo pointer-events-auto flex min-h-11 items-center rounded-full px-5 py-2 font-display text-[18px] font-medium uppercase leading-[1.4] tracking-[0.08em] text-text"
+          className="nav-chip nav-chip-logo pointer-events-auto flex min-h-11 items-center rounded-full px-5 py-2 font-display text-[1.308rem] font-medium uppercase leading-[1.4] tracking-[0.08em] text-text"
         >
           NICK.ODE
         </Link>
@@ -191,7 +182,7 @@ export function Nav() {
         <div data-scrim onClick={() => setOpen(false)} className="nav-scrim absolute inset-0" />
         <div data-panel className="absolute right-0 top-0 flex h-full w-[440px] max-w-full flex-col border-l border-border-strong bg-bg px-10 pb-10">
           <div className="flex h-[var(--nav-h)] shrink-0 items-center">
-            <p data-label className="font-display text-[13px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+            <p data-label className="font-display text-label font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
               Menu
             </p>
           </div>
@@ -213,11 +204,11 @@ export function Nav() {
                           history.replaceState(null, "", `/#${id}`);
                         }
                       }}
-                      className={`nav-link flex items-baseline gap-5 py-5 font-display text-[26px] font-medium uppercase leading-[1.2] tracking-[0.06em] transition-colors duration-300 ${
+                      className={`nav-link flex items-baseline gap-5 py-5 font-display text-card font-medium uppercase leading-[1.2] tracking-[0.06em] transition-colors duration-300 ${
                         isActive ? "text-text" : "text-text-2 hover:text-text"
                       }`}
                     >
-                      <span className="w-6 shrink-0 text-[12px] font-normal tracking-[0.18em] text-text-muted">{pad(i)}</span>
+                      <span className="w-6 shrink-0 text-label font-normal tracking-[0.18em] text-text-muted">{pad(i)}</span>
                       <span className="nav-link-label">{label}</span>
                     </Link>
                     <span aria-hidden data-rule className="absolute bottom-0 left-0 h-px w-full origin-left bg-border" />
@@ -228,7 +219,7 @@ export function Nav() {
           </nav>
 
           <div data-foot className="flex shrink-0 items-center justify-between pt-8">
-            <p className="font-display text-[13px] font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
+            <p className="font-display text-label font-normal uppercase leading-[1.4] tracking-[0.18em] text-text-muted">
               Theme
             </p>
             <ThemeToggle />

@@ -18,9 +18,9 @@ export function FeatureGrid({
       <ul className="mt-12 grid items-start gap-6 px-[var(--gutter)] md:grid-cols-2 lg:grid-cols-3">
         {features.map((f, i) => (
           <li key={f.title} data-reveal="" style={{ "--i": i % 3 } as React.CSSProperties} className="rounded-card border border-border bg-surface/60 p-8 backdrop-blur-sm">
-            <p className="font-display text-[40px] font-medium leading-none text-text-muted">{String(i + 1).padStart(2, "0")}</p>
-            <h3 className="mt-[13px] font-display text-[24px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-text">{f.title}</h3>
-            <p className="mt-2 font-body text-[17px] leading-[1.7] text-text-2">{f.text}</p>
+            <p className="font-display text-feature font-medium leading-none text-text-muted">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="mt-[13px] font-display text-card font-medium uppercase leading-[1.2] tracking-[0.02em] text-text">{f.title}</h3>
+            <p className="mt-2 font-body text-body leading-[1.7] text-text-2">{f.text}</p>
           </li>
         ))}
       </ul>

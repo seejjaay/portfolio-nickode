@@ -6,7 +6,7 @@ import { portraitBoxStyle, wordmarkBoxStyle, wordmarkInPortraitStyle } from "./g
    to front: solid wordmark, grayscale portrait (plus the hover color layer),
    outline wordmark clipped to the silhouette, then corner labels and cue. */
 const label =
-  "intro-fade pointer-events-none absolute font-display text-[14px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text";
+  "pointer-events-none absolute font-display text-label font-medium uppercase leading-[1.4] tracking-[0.12em] text-text";
 
 export function Hero() {
   return (

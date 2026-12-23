@@ -1,30 +1,30 @@
 import { AboutContent } from "@/components/about/AboutContent";
-import { AboutScene } from "@/components/about/AboutScene";
+import { AboutSlider } from "@/components/about/AboutSlider";
 import { AchievementsSection } from "@/components/achievements/AchievementsSection";
 import { TitlesDivider } from "@/components/divider/TitlesDivider";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Hero } from "@/components/hero/Hero";
 import { ServicesSection } from "@/components/services/ServicesSection";
-import { StackSection } from "@/components/stack/StackSection";
 import { WorkSection } from "@/components/work/WorkSection";
+import { Reveal } from "@/components/ui/Reveal";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <section id="about" className="about-section">
-        <AboutScene>
+      <section id="about" className="relative">
+        <AboutSlider>
           <AboutContent />
-        </AboutScene>
+        </AboutSlider>
       </section>
       <TitlesDivider />
       <ServicesSection />
       <WorkSection />
-      <StackSection />
       <AchievementsSection />
       <ExperienceSection />
       <ContactSection />
+      <Reveal />
     </>
   );
 }

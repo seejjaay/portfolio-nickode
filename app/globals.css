@@ -18,34 +18,20 @@
   /* "White" for mix-blend-mode: difference titles. In light mode it is the
      paper color, so the title reads dark over paper and light over dark art. */
   --blend-white: #ffffff;
+  --tint-amber: #f2a65a;
+  --tint-green: #3fd69b;
+  --tint-violet: #a78bfa;
+  --tint-pink: #f58fb8;
+  --tint-amber-ink: #2b1400;
+  --tint-green-ink: #04291a;
+  --tint-violet-ink: #170b3d;
+  --tint-pink-ink: #3d0a20;
   /* Outlined type: light strokes on black render heavier in browsers than
      Figma's, so dark uses a thinner stroke. Measured against Figma's stills. */
   --outline-stroke: 0.5px;
   /* Achievement cards and modals (Figma 3:28, 18:2, 18:176). */
   --thumb-from: #4d4d4d;
   --thumb-to: #141414;
-  /* The laptop is a physical object, silver aluminium with a black screen, the
-     same in both themes (Figma 33:60). */
-  --laptop-deck-from: #8c8c8c;
-  --laptop-deck-to: #d9d9d9;
-  --laptop-edge-from: #9a9a9a;
-  --laptop-edge-to: #5c5c5c;
-  --laptop-rim: #c4c4c4;
-  --laptop-hinge: #6e6e6e;
-  --laptop-notch: #4a4a4a;
-  --laptop-line: #6a6a6a;
-  --laptop-camera: #2c2c2c;
-  --laptop-key: #101010;
-  --laptop-body: #0a0a0a;
-  --screen-bg: #050505;
-  --screen-card: #111111;
-  --screen-art-from: #2a2a2a;
-  --screen-art-to: #0c0c0c;
-  --screen-text: #ffffff;
-  --screen-muted: #9a9a9a;
-  --screen-eyebrow: #8a8a8a;
-  --screen-line: rgba(255, 255, 255, 0.14);
-  --screen-line-strong: rgba(255, 255, 255, 0.3);
   --media-from: #333333;
   --media-to: #0d0d0d;
   --overlay-btn: rgba(0, 0, 0, 0.45);
@@ -117,6 +103,24 @@
   }
 }
 
+@theme {
+  /* Type scale (DESIGN.md 4). Root is 86%, so 1rem is 13.76px on screen. */
+  --text-label: 0.875rem;
+  --text-body: 1.125rem;
+  --text-lead: 1.375rem;
+  --text-card: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+  --text-feature: clamp(1.6rem, 1.15rem + 1.35vw, 2.2rem);
+  --text-section: clamp(1.95rem, 1.3rem + 2.3vw, 3.3rem);
+  --text-display: clamp(2.1rem, 1.2rem + 3.2vw, 4.2rem);
+  --text-hero: clamp(2rem, 1rem + 2.3vw, 3.3rem);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-hero: clamp(2rem, 1rem + 5vw, 2.7rem);
+  }
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-raised: var(--bg-raised);
@@ -142,6 +146,7 @@
 
 @layer base {
   html {
+    font-size: 86%;
     background: var(--bg);
   }
 
@@ -150,7 +155,7 @@
   body {
     color: var(--text);
     font-family: var(--font-body);
-    font-size: 18px;
+    font-size: var(--text-body);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
@@ -185,139 +190,6 @@
     background-color: currentColor;
     -webkit-mask: url("/assets/ui/icon-download.svg") center / 100% 100% no-repeat;
     mask: url("/assets/ui/icon-download.svg") center / 100% 100% no-repeat;
-  }
-
-  /* About wave scene (DESIGN.md 7.2.1). The stage is pinned by ScrollTrigger;
-     its height is the viewport, not content. */
-  .about-stage {
-    position: relative;
-    height: 100svh;
-    overflow: hidden;
-  }
-
-  /* The stage opens with its top 61% empty (the title starts at 0.611 of the stage,
-     see TITLE_START in AboutScene). On the pinned desktop version most of that sky
-     is tucked under the hero (which sits above it in z-order), leaving about 120px
-     between the hero's bottom edge and the title instead of a screen of black. */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-    .about-section {
-      margin-top: -52svh;
-    }
-  }
-
-  /* Phones: the hero's photo ends at 82vw + its height (see the phone .hero-stage
-     variables), which is at or just above the hero's bottom edge. Pull About up so the
-     title (0.611 of the stage down) starts about 120px under the photo, with the same
-     overlap trick as desktop. */
-  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
-    .about-section {
-      margin-top: min(0px, calc(82vw + min(110vw, max(60vw, 100svh - 82vw)) + 120px - 161.1svh));
-    }
-  }
-
-  /* Once the wave has played (AboutScene removes the pin), About no longer tucks
-     under the hero: it sits right below it. Higher specificity than the rules above. */
-  .about-section.is-played {
-    margin-top: 0;
-  }
-
-  /* Reduced-motion phones get the static layout; tuck its content up into any empty
-     bottom of the hero, leaving about 150px under the photo. */
-  @media (prefers-reduced-motion: reduce) and (max-width: 767px) {
-    .about-section {
-      margin-top: calc(-1 * max(0px, 100svh - 82vw - min(110vw, max(60vw, 100svh - 82vw)) - 88px));
-    }
-  }
-
-  /* Dark waves are the Figma black-sky B&W; light waves are the same print as
-     ink on paper. Only the visible one loads (the other is display: none). */
-  .wave-light {
-    display: none;
-  }
-
-  :root[data-theme="light"] .wave-dark {
-    display: none;
-  }
-
-  :root[data-theme="light"] .wave-light {
-    display: block;
-  }
-
-  /* mix-blend-mode only sees what is inside the half's own group, so in light
-     mode each half carries the paper color for the title to blend against. */
-  :root[data-theme="light"] .about-half {
-    /* Faded in over the top 20% so the stage's edge (tucked under the hero) never
-       shows as a step against the page's vignette. The title's top never rises
-       above about 25% of the stage, so it always has paper behind it to blend with. */
-    background: linear-gradient(to bottom, transparent, var(--bg) 20%);
-  }
-
-  /* The wave's top fades out (a mask, not a --bg overlay), so its sky melts into
-     whatever is behind it instead of ending on a hard edge. */
-  .about-wave {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 17.6%);
-    mask-image: linear-gradient(to bottom, transparent, #000 17.6%);
-  }
-
-  .about-divider {
-    display: none;
-  }
-
-  /* About content waits for the scene: it fades up 24px over 700ms with an
-     80ms stagger (--i) once the stage gets .is-open, and fades back out
-     without the stagger when scrolling back. On a phone the content is taller
-     than the screen, so the stage is taller than the pinned 100svh (see below). */
-  @media (prefers-reduced-motion: no-preference) {
-    .about-reveal {
-      opacity: 0;
-      transform: translate3d(0, 24px, 0);
-      transition:
-        opacity 700ms var(--ease),
-        transform 700ms var(--ease);
-    }
-
-    .about-stage.is-open .about-reveal {
-      opacity: 1;
-      transform: none;
-      transition-delay: calc(var(--i) * 80ms);
-    }
-  }
-
-  /* Phones: the same pinned wave scene. The content (portrait, text, info panel) is
-     taller than the screen, so the stage grows to fit it: ScrollTrigger pins its top
-     100svh (the halves cover exactly that), and once the pin lets go the rest of the
-     content scrolls up normally. */
-  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
-    .about-stage {
-      height: auto; /* overflow stays hidden: the split halves slide sideways off the stage */
-    }
-
-    .about-content-layer {
-      position: relative !important;
-      min-height: 100svh;
-    }
-  }
-
-  /* Reduced motion: no pin, no split. The wave is a static divider
-     above the About content, which is simply shown. */
-  @media (prefers-reduced-motion: reduce) {
-    .about-stage {
-      height: auto;
-      overflow: visible;
-    }
-
-    .about-halves {
-      display: none;
-    }
-
-    .about-divider {
-      display: block;
-    }
-
-    .about-content-layer {
-      position: relative !important;
-      min-height: 100svh;
-    }
   }
 
   /* Clips its content to the hero cutout's silhouette (the cutout's alpha). */
@@ -474,9 +346,7 @@
      whatever scrolls underneath. */
   .nav-chip {
     border: 1px solid var(--border-strong);
-    background: color-mix(in srgb, var(--bg) 55%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--bg);
     transition: border-color 300ms var(--ease);
   }
 
@@ -507,377 +377,291 @@
     overflow: hidden;
   }
 
-  /* ---- What I've done: laptop scene (DESIGN.md 7.4) -------------------------
-     The screen content is sized in Figma pixels for a 972x597 display. */
-  .lp-track::after {
-    content: "";
-    display: block;
-    height: 220vh;
-  }
-
-  /* Played once: the scroll spacer is removed (see collapsePin in lib/scroll.ts). */
-  .lp-track.is-played::after,
-  .nw-track.is-played::after {
-    display: none;
-  }
-
-  .lp-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
+  /* ---- What I've done: the project carousel (DESIGN.md 7.4) ------------- */
+  .pc {
+    /* as wide as fits both the screen's width and its height */
+    --cw: clamp(260px, min(68vw, calc((100svh - var(--nav-h) - 330px) * 1.7778)), 960px);
+    --gap: clamp(12px, 2.5vw, 40px);
+    --media: 16 / 9;
+    --snap: cubic-bezier(0.83, 0, 0.17, 1);
+    position: relative;
     overflow: hidden;
-  }
-
-  :root[data-theme="light"] .lp-stage {
-    background: var(--bg);
-  }
-
-  .lp-backdrop {
-    position: absolute;
-    inset: 40px 0 auto;
-    text-align: center;
-    white-space: nowrap;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 14.58vw;
-    line-height: normal;
-    letter-spacing: 0.02em;
-    color: color-mix(in srgb, var(--text) 7%, transparent);
-    pointer-events: none;
+    padding: clamp(56px, 6vw, 88px) 0 56px;
     user-select: none;
   }
 
-  /* The laptop is a three.js scene (LaptopScene) in world units of Figma px. The
-     carousel stays real DOM: .lp-css3d is a CSS 3D camera kept in step with the
-     WebGL one, and .lp-display rides on the screen mesh inside it, so the text is
-     as sharp as any page text. */
-  .lp-rig {
+  /* The current project's name in outline type, running behind the top of the card. */
+  .pc-backdrop {
     position: absolute;
-    inset: 0;
-  }
-
-  /* The canvas takes clicks (the keyboard closes the laptop); the DOM screen sits
-     above it, so the carousel keeps its own. */
-  .lp-gl {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 500ms var(--ease);
-  }
-
-  .lp-gl[data-on] {
-    opacity: 1;
-  }
-
-  /* A keyboard route to the same open/close click, visible only when focused. */
-  .lp-toggle {
-    position: absolute;
-    left: 50%;
-    bottom: 24px;
-    z-index: 5;
-    translate: -50% 0;
-    padding: 8px 16px;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .lp-toggle:focus-visible {
-    clip-path: none;
-    width: auto;
-    height: auto;
-  }
-
-  .lp-css3d {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  /* The screen content fades in with the laptop (same timing as .lp-gl), never
-     before it: it is hidden until the scene has drawn its first frame. */
-  .lp-css3d {
-    transition: opacity 500ms var(--ease), visibility 500ms;
-  }
-
-  .lp-css3d:not([data-ready]) {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .lp-css3d-view,
-  .lp-css3d-cam {
-    width: 100%;
-    height: 100%;
-  }
-
-  .lp-css3d-view {
-    transform-origin: 0 0;
-    pointer-events: none;
-  }
-
-  .lp-css3d-cam,
-  .lp-css3d-obj {
-    transform-style: preserve-3d;
-  }
-
-  .lp-css3d-obj {
-    position: absolute;
+    top: 12px;
     left: 0;
-    top: 0;
-    width: 972px;
-    height: 597px;
-  }
-
-  /* No WebGL: the carousel sits on a plain screen panel, centred. */
-  .lp-css3d[data-flat] .lp-css3d-obj {
-    left: 50%;
-    top: 50%;
-    margin: -298px 0 0 -486px;
-    border-radius: 12px;
-    outline: 1px solid var(--screen-line);
-  }
-
-  .lp-display {
-    position: absolute;
-    inset: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--screen-bg);
-    pointer-events: auto;
-  }
-
-  .lp-sheen {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, rgba(255, 255, 255, 0.045), transparent 38%);
     pointer-events: none;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: clamp(72px, 11vw, 170px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 28%, transparent);
+    animation: pc-cut 520ms var(--snap) both;
   }
 
+  .pc-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 48s linear infinite;
+  }
 
-  /* ---- the carousel on the screen -------------------------------------- */
-  .lp-carousel {
-    position: absolute;
-    inset: 0;
-    color: var(--screen-text);
-    user-select: none;
+  .pc-marquee span {
+    padding-right: 0.3em;
+  }
+
+  @keyframes pc-cut {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .pc-track {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: start;
     touch-action: pan-y;
   }
 
-  .lp-screen-eyebrow {
-    position: absolute;
-    top: 24px;
-    font-family: var(--font-display);
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    color: var(--screen-eyebrow);
-    white-space: nowrap;
+  .pc-card {
+    grid-area: 1 / 1;
+    width: var(--cw);
+    transform: translate3d(calc(var(--d) * (var(--cw) + var(--gap))), 0, 0);
+    transition: transform 560ms var(--snap);
   }
 
-  .lp-card {
-    position: absolute;
-    left: 186px;
-    top: 104px;
+  .pc-card[data-far] {
+    visibility: hidden;
+    transition:
+      transform 560ms var(--snap),
+      visibility 0s 560ms;
+  }
+
+  .pc-media {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--media);
     overflow: hidden;
-    border: 1px solid var(--screen-line);
-    border-radius: 10px;
-    background: var(--screen-card);
-    translate: 0 calc((1 - var(--enter, 1)) * 24px);
-    opacity: var(--enter, 1);
-    will-change: transform;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-raised);
   }
 
-  .lp-card-art {
+  /* the picture lags its frame, so the edge cuts across it */
+  .pc-img {
     position: absolute;
-    inset: -1px;
-    background: linear-gradient(to bottom, var(--screen-art-from), var(--screen-art-to));
+    inset: 0;
+    translate: calc(var(--d) * -28%) 0;
+    transition: translate 560ms var(--snap);
   }
 
-  .lp-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-sizing: border-box;
-  }
-
-  .lp-card-shade {
-    position: absolute;
-    left: -1px;
-    right: -1px;
-    top: 185px;
-    bottom: -1px;
-    background: linear-gradient(to bottom, transparent, #000);
-  }
-
-  .lp-card-index,
-  .lp-card-label,
-  .lp-card-title,
-  .lp-card-view {
-    position: absolute;
-    left: 23px;
-    white-space: nowrap;
-    font-family: var(--font-display);
-  }
-
-  .lp-card-index {
-    top: 21px;
-    font-size: 14px;
-    letter-spacing: 0.18em;
-    color: rgba(255, 255, 255, 0.7);
-    opacity: var(--detail, 1);
-  }
-
-  .lp-card-label {
-    top: 285px;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    color: var(--screen-muted);
-  }
-
-  .lp-card-title {
-    top: 307px;
-    font-size: 32px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--screen-text);
-  }
-
-  .lp-card-link::after {
+  .pc-media::after {
     content: "";
     position: absolute;
     inset: 0;
+    background: var(--bg);
+    opacity: 0.7;
+    transition: opacity 160ms linear;
   }
 
-  .lp-card-view {
-    left: 429px;
-    top: 335px;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    white-space: pre;
-    color: var(--screen-text);
-    opacity: var(--detail, 1);
+  .pc-card[data-active] .pc-media::after {
+    opacity: 0;
+    transition-delay: 300ms;
   }
 
-  .lp-card-dim {
-    position: absolute;
-    inset: -1px;
-    background: rgba(0, 0, 0, var(--dim, 0));
-    pointer-events: none;
-  }
-
-  .lp-nav {
-    position: absolute;
-    top: 506px;
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--screen-line-strong);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--screen-text);
-    font-family: var(--font-display);
-    font-size: 16px;
-    cursor: pointer;
-    z-index: 20;
-  }
-
-  .lp-nav:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
-
-  .lp-dots {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 562px;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    z-index: 20;
-  }
-
-  .lp-dots button {
-    position: relative;
-    width: 6px;
-    height: 6px;
-    padding: 0;
-    border: 0;
-    border-radius: 3px;
-    background: var(--screen-line-strong);
-    cursor: pointer;
-    transition: width 300ms var(--ease), background-color 300ms var(--ease);
-  }
-
-  .lp-dots button::before {
-    content: "";
-    position: absolute;
-    inset: -8px -4px;
-  }
-
-  .lp-dots button.is-active {
-    width: 24px;
-    background: var(--screen-text);
-  }
-
-  /* ---- What I use: network scene (DESIGN.md 7.5) ----------------------------
-     Pinned 300vh; StackScene feeds scroll progress to the network canvas. */
-  .nw-track::after {
-    content: "";
+  .pc-line {
     display: block;
-    height: 300vh;
-  }
-
-  .nw-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
     overflow: hidden;
   }
 
-  .nw-backdrop {
-    position: absolute;
-    inset: 40px 0 auto;
-    text-align: center;
-    white-space: nowrap;
+  .pc-line > * {
+    display: inline-block;
+    translate: 0 115%;
+    transition: translate 180ms var(--snap);
+  }
+
+  .pc-card[data-active] .pc-line > * {
+    translate: 0 0;
+    transition: translate 420ms cubic-bezier(0.16, 1, 0.3, 1) calc(340ms + var(--n) * 55ms);
+  }
+
+  .pc-line > .pc-summary {
+    display: -webkit-inline-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .pc-card[data-jump],
+  .pc-card[data-jump] .pc-img {
+    transition: none;
+  }
+
+  .pc-controls {
+    position: relative;
+    display: flex;
+    width: var(--cw);
+    align-items: center;
+    gap: 16px;
+    margin: 20px auto 0;
+  }
+
+  .pc-nav {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    cursor: pointer;
+    place-items: center;
+    border: 1px solid var(--border-strong);
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 14.58vw;
-    line-height: normal;
-    letter-spacing: 0.02em;
-    color: color-mix(in srgb, var(--text) 7%, transparent);
-    pointer-events: none;
-    user-select: none;
+    color: var(--text);
+    transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
   }
 
-  /* The 1200x760 network frame from Figma, centred in the stage. */
-  .nw-net,
-  .nw-ui {
+  .pc-nav:hover {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--text-inverse);
+  }
+
+  .pc-bars {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    gap: 4px;
+  }
+
+  .pc-bars button {
+    position: relative;
+    display: flex;
+    height: 32px;
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+    align-items: center;
+  }
+
+  .pc-bars button::before {
+    content: "";
+    width: 100%;
+    height: 2px;
+    background: var(--border-strong);
+  }
+
+  .pc-bars button[aria-current="true"]::before {
+    height: 6px;
+  }
+
+  /* The current bar is the timer: when it has filled, the carousel moves on. */
+  .pc-fill {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(1200px, 100%);
-    height: min(760px, 100svh);
-    transform: translate(-50%, -50%);
+    top: calc(50% - 3px);
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--text);
+    transform-origin: left;
+    animation: pc-fill 7s linear forwards;
   }
 
-  .nw-ui {
-    opacity: 0;
-    pointer-events: none;
+  @keyframes pc-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
 
+  .pc[data-idle] .pc-fill,
+  .pc:has(:focus-visible) .pc-fill {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .pc-track:hover ~ .pc-controls .pc-fill,
+    .pc-controls:hover .pc-fill {
+      animation-play-state: paused;
+    }
+  }
+
+  .pc-play {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    cursor: pointer;
+    place-items: center;
+    color: var(--text-muted);
+    transition: color 120ms linear;
+  }
+
+  .pc-play:hover {
+    color: var(--text);
+  }
+
+  .pc-icon-pause {
+    width: 10px;
+    height: 12px;
+    border-inline: 3px solid currentColor;
+  }
+
+  .pc-icon-play {
+    border-block: 6px solid transparent;
+    border-left: 10px solid currentColor;
+  }
+
+  @media (max-width: 899px) {
+    .pc {
+      --cw: clamp(240px, min(90vw, calc((100svh - var(--nav-h) - 270px) * 1.5)), 720px);
+      --gap: 10px;
+      --media: 3 / 2;
+    }
+
+    .pc-line > .pc-summary {
+      -webkit-line-clamp: 3;
+    }
+
+    .pc-controls {
+      gap: 10px;
+    }
+
+    .pc-bars {
+      gap: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pc-backdrop,
+    .pc-marquee,
+    .pc-fill {
+      animation: none;
+    }
+
+    .pc-play {
+      display: none;
+    }
+
+    .pc-card,
+    .pc-img,
+    .pc-media::after,
+    .pc-line > * {
+      transition: none !important;
+    }
+  }
+
+  /* ---- the tech-stack globe (DESIGN.md 7.5) --------------------------------- */
   .nw-hint {
     position: absolute;
     bottom: 4px;
@@ -885,7 +669,7 @@
     right: 0;
     text-align: center;
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 0.945rem;
     letter-spacing: 0.18em;
     color: var(--text-muted);
   }
@@ -923,388 +707,141 @@
     border-color: var(--text);
   }
 
-  /* ---- Intro overlay (DESIGN.md 6) -------------------------------------------
-     Shown from the first frame when the <head> script has set <html data-intro>;
-     the Intro component takes over from there. The hero's corner labels wait for
-     the handoff, then fade in. */
-  .intro {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    overflow: hidden;
-    background: var(--bg);
-  }
-
-  html[data-intro] .intro {
-    display: block;
-  }
-
-  .intro-skip {
-    position: absolute;
-    right: 48px;
-    bottom: 40px;
-    z-index: 2;
-    padding: 8px 4px;
-    border: 0;
-    background: none;
-    color: var(--text-muted);
-    font-family: var(--font-display);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    cursor: pointer;
-    transition: color 300ms var(--ease);
-  }
-
-  .intro-skip:hover {
-    color: var(--text);
-  }
-
-  .intro-fade {
-    transition: opacity 800ms var(--ease) 100ms;
-  }
-
-  html[data-intro] .intro-fade {
-    opacity: 0;
-  }
-
-  /* The carousel stays hidden until the scene opens the laptop. */
-  @media (prefers-reduced-motion: no-preference) {
-    .lp-display {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-
-  /* Phones (under 900px): the project cards rise out of the laptop screen. The stack
-     sits above the laptop; WorkScene sets each card's transform and opacity per frame.
-     The plain list is only for reduced motion there. */
-  .lp-pop,
-  .work-list-wrap {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
-    .lp-pop {
-      position: absolute;
-      inset: calc(var(--nav-h) + 8px) var(--gutter) auto;
-      z-index: 6;
-      display: block;
-      pointer-events: none;
-    }
-
-    .lp-pop-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 44px;
-      margin-bottom: 12px;
-    }
-
-    .lp-pop-bar p {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      color: var(--text-muted);
-    }
-
-    .lp-pop-bar button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--border-strong);
-      border-radius: 50%;
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
-      pointer-events: auto;
-      transition: border-color 300ms var(--ease), opacity 300ms var(--ease);
-    }
-
-    .lp-pop-bar button:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    .lp-pop-stack {
-      position: relative;
-      height: min(300px, 36svh);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .lp-pop-stack li {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transform-origin: 50% 50%;
-      will-change: transform, opacity;
-    }
-  }
-
-  /* Reduced motion on a narrow screen: no pinned scene, just the list of cards. */
-  @media (prefers-reduced-motion: reduce) and (max-width: 899px) {
-    .work-scene-wrap {
-      display: none;
-    }
-
-    .work-list-wrap {
-      display: block;
-    }
-  }
-
-  /* Reduced motion: the laptop is already open with the carousel visible, no pin. */
+  /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    .lp-track::after {
-      display: none;
-    }
-
-    .lp-stage {
-      position: relative;
-      height: 100svh;
-      min-height: 900px;
-    }
-
-    .nw-track::after {
-      display: none;
-    }
-
-    .nw-stage {
-      position: relative;
-      min-height: 800px;
-    }
-
-    .nw-ui {
-      opacity: 1;
-    }
 
     .nw-hint {
       display: none;
     }
   }
 
-  /* Services folder and deck (DESIGN.md 7.3.1). The scene is laid out at a fixed
-     design size (variables below) and ServicesScene scales it to fit the stage via
-     --svc-k. The folder's closed centre is the scene's centre; the newest card's
-     resting bottom sits 90px into the folder after its 12% drop. Colors are all
-     existing tokens. */
-  .svc-stage {
+  /* What I offer (DESIGN.md 7.3.1): a title card, then solid-color cards that rise
+     over it and each other. Each color is taken from that card's project video;
+     --ink is the same hue, very dark, and is the only other color on the card. */
+  [data-tint="amber"] {
+    --tint: var(--tint-amber);
+    --ink: var(--tint-amber-ink);
+  }
+
+  [data-tint="green"] {
+    --tint: var(--tint-green);
+    --ink: var(--tint-green-ink);
+  }
+
+  [data-tint="violet"] {
+    --tint: var(--tint-violet);
+    --ink: var(--tint-violet-ink);
+  }
+
+  [data-tint="pink"] {
+    --tint: var(--tint-pink);
+    --ink: var(--tint-pink-ink);
+  }
+
+  .svc-face {
     position: relative;
-    height: 100svh;
     overflow: hidden;
-  }
-
-  .svc-scene {
-    --svc-w: 700px;
-    --svc-h: 900px;
-    --fw: 640px;
-    --fh: 260px;
-    --cw: 560px;
-    --ch: 340px;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: var(--svc-w);
-    height: var(--svc-h);
-    margin: calc(var(--svc-h) / -2) 0 0 calc(var(--svc-w) / -2);
-    transform: scale(var(--svc-k, 1));
-  }
-
-  @media (max-width: 767px) {
-    .svc-scene {
-      --svc-w: 390px;
-      --svc-h: 844px;
-      --fw: 300px;
-      --fh: 190px;
-      --cw: 342px;
-      --ch: 400px;
-    }
-  }
-
-  .svc-shift {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--svc-h) / 2 - var(--fh) / 2);
-    width: var(--fw);
-    height: var(--fh);
-    margin-left: calc(var(--fw) / -2);
-    will-change: transform;
-  }
-
-  .svc-float,
-  .svc-folder,
-  .svc-back {
-    position: absolute;
-    inset: 0;
-  }
-
-  .svc-folder {
-    perspective: 1400px;
-  }
-
-  .svc-back,
-  .svc-tab {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-  }
-
-  .svc-back {
-    border-radius: var(--radius-card);
-  }
-
-  /* The tab overlaps the panel's top edge by 1px so the two read as one shape. */
-  .svc-tab {
-    position: absolute;
-    left: 24px;
-    bottom: calc(100% - 1px);
     display: flex;
-    align-items: center;
-    height: 30px;
-    padding: 0 16px;
-    border-bottom: 0;
-    border-radius: var(--radius-card) var(--radius-card) 0 0;
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  /* Hinged on its bottom edge: rotateX(-100deg) swings the top toward the viewer and down. */
-  .svc-flap {
-    position: absolute;
-    inset: auto 0 0;
-    height: 88%;
-    background: var(--surface-hover);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-card);
-    transform-origin: 50% 100%;
-    will-change: transform;
-  }
-
-  .svc-cards {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    pointer-events: none;
-  }
-
-  /* Opaque so a stacked deck never shows the card behind through it: the card
-     surface (translucent --surface, as other cards) is laid over --bg. */
-  .svc-card {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--svc-h) / 2 - var(--fh) / 2 + var(--svc-h) * 0.12 + 90px - var(--ch));
-    display: flex;
+    min-height: 100svh;
     flex-direction: column;
-    width: var(--cw);
-    height: var(--ch);
-    margin-left: calc(var(--cw) / -2);
-    padding: 32px;
-    background:
-      linear-gradient(color-mix(in srgb, var(--surface) 70%, transparent), color-mix(in srgb, var(--surface) 70%, transparent)),
-      var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    transform-origin: 50% 0; /* scaling about the top edge keeps each step back a full 28px */
-    will-change: transform, opacity;
+    justify-content: center;
+    padding: calc(var(--nav-h) + 16px) var(--gutter) 24px;
   }
 
-  .svc-veil {
+  /* A service card: its flat color, soft out-of-focus light and shade of the same
+     hue, a few stars from the site's space backdrop, and film grain. Pale pools sit
+     under the copy side so the ink stays easy to read. */
+  .svc-card[data-tint] .svc-face {
+    --pale: color-mix(in srgb, var(--tint) 55%, var(--blend-white));
+    --deep: color-mix(in srgb, var(--tint) 87%, var(--ink));
+    border-top: 2px solid var(--ink);
+    background:
+      radial-gradient(55% 60% at 14% 30%, var(--pale), transparent 70%),
+      radial-gradient(42% 48% at 92% 8%, var(--deep), transparent 72%),
+      radial-gradient(50% 45% at 68% 100%, var(--pale), transparent 70%),
+      radial-gradient(45% 50% at 0% 100%, var(--deep), transparent 72%),
+      var(--tint);
+    color: var(--ink);
+    touch-action: pan-y; /* a sideways finger drag draws the trail */
+  }
+
+  .svc-card[data-tint]:nth-child(odd) .svc-face {
+    background:
+      radial-gradient(55% 60% at 86% 34%, var(--pale), transparent 70%),
+      radial-gradient(42% 48% at 8% 6%, var(--deep), transparent 72%),
+      radial-gradient(50% 45% at 30% 100%, var(--pale), transparent 70%),
+      radial-gradient(45% 50% at 100% 100%, var(--deep), transparent 72%),
+      var(--tint);
+  }
+
+  .svc-card[data-tint] .svc-face::before {
+    content: "";
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    background: var(--bg);
-    opacity: 0;
     pointer-events: none;
-    will-change: opacity;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' fill='white'%3E%3Ccircle cx='671' cy='162' r='1.8' opacity='.95'/%3E%3Ccircle cx='106' cy='82' r='.8' opacity='.7'/%3E%3Ccircle cx='126' cy='527' r='1' opacity='.5'/%3E%3Ccircle cx='184' cy='452' r='1.8' opacity='.5'/%3E%3Ccircle cx='500' cy='100' r='1.8' opacity='.5'/%3E%3Ccircle cx='1166' cy='134' r='1' opacity='.95'/%3E%3Ccircle cx='134' cy='598' r='1.8' opacity='.5'/%3E%3Ccircle cx='460' cy='55' r='1' opacity='.7'/%3E%3Ccircle cx='866' cy='155' r='.8' opacity='.95'/%3E%3Ccircle cx='639' cy='581' r='1' opacity='.5'/%3E%3Ccircle cx='1177' cy='662' r='1' opacity='.7'/%3E%3Ccircle cx='207' cy='568' r='.8' opacity='.95'/%3E%3Ccircle cx='130' cy='641' r='1' opacity='.7'/%3E%3Ccircle cx='1096' cy='445' r='1.3' opacity='.7'/%3E%3Ccircle cx='936' cy='378' r='1.3' opacity='.5'/%3E%3Ccircle cx='376' cy='723' r='1' opacity='.5'/%3E%3Ccircle cx='1184' cy='315' r='1.8' opacity='.7'/%3E%3Ccircle cx='927' cy='302' r='.8' opacity='.5'/%3E%3Ccircle cx='1056' cy='436' r='1' opacity='.7'/%3E%3Ccircle cx='319' cy='508' r='1.8' opacity='.5'/%3E%3Ccircle cx='166' cy='790' r='1.3' opacity='.7'/%3E%3Ccircle cx='725' cy='616' r='1.8' opacity='.95'/%3E%3Ccircle cx='942' cy='78' r='.8' opacity='.7'/%3E%3Ccircle cx='978' cy='721' r='.8' opacity='.5'/%3E%3Ccircle cx='642' cy='670' r='1.8' opacity='.7'/%3E%3Ccircle cx='798' cy='692' r='1.3' opacity='.5'/%3E%3Ccircle cx='953' cy='371' r='1' opacity='.95'/%3E%3Ccircle cx='247' cy='513' r='.8' opacity='.5'/%3E%3Ccircle cx='596' cy='140' r='1' opacity='.7'/%3E%3Ccircle cx='808' cy='516' r='.8' opacity='.5'/%3E%3Ccircle cx='927' cy='419' r='1.3' opacity='.5'/%3E%3Ccircle cx='889' cy='892' r='1.3' opacity='.95'/%3E%3Ccircle cx='858' cy='375' r='1.8' opacity='.5'/%3E%3Ccircle cx='317' cy='92' r='1' opacity='.5'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  @media (max-width: 767px) {
-    .svc-card {
-      padding: 24px;
-    }
+  .svc-card[data-tint] :focus-visible {
+    outline-color: var(--ink);
   }
 
+  .svc-tag {
+    padding: 5px 10px;
+    background: var(--ink);
+    color: var(--tint);
+  }
+
+  /* The video: square corners, a solid frame and a hard offset shadow. */
+  .svc-shot {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+
+  .svc-link {
+    padding-block: 4px;
+    border-bottom: 2px solid var(--ink);
+    white-space: nowrap;
+  }
+
+  /* The title card's index: one bar per service, in its color. */
+  .svc-row {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--tint);
+    color: var(--ink);
+    text-align: left;
+    transition: translate 300ms var(--ease);
+  }
+
+  .svc-row:hover {
+    translate: 8px 0;
+  }
+
+  /* The stacking; reduced motion simply scrolls the cards one after another.
+     ServiceStack lowers `top` below 0 for a card taller than the screen, so its
+     bottom is seen before the next one covers it. */
   @media (prefers-reduced-motion: no-preference) {
     .svc-card {
-      opacity: 0;
+      position: sticky;
+      top: 0;
+      margin-bottom: 30svh; /* a beat of rest before the next card arrives */
     }
 
-    .svc-float {
-      animation: svc-float 7s ease-in-out infinite alternate;
-    }
-
-    .svc-stage.is-open .svc-float {
-      animation: none;
-    }
-  }
-
-  @keyframes svc-float {
-    from {
-      transform: rotate(-1deg);
-    }
-    to {
-      transform: rotate(1deg);
-    }
-  }
-
-  /* Reduced motion: no pin; the folder is shown open under the five cards as a plain list. */
-  @media (prefers-reduced-motion: reduce) {
-    .svc-stage {
-      height: auto;
-      overflow: visible;
-      padding: 24px var(--gutter) 120px;
-    }
-
-    .svc-scene {
-      position: static;
-      display: flex;
-      flex-direction: column;
-      width: auto;
-      max-width: var(--cw);
-      height: auto;
-      margin: 0 auto;
-      transform: none;
-    }
-
-    .svc-cards {
-      position: static;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .svc-card {
-      position: static;
-      width: auto;
-      height: auto;
-      min-height: 0;
-      margin: 0;
-    }
-
-    .svc-shift {
-      position: relative;
-      left: auto;
-      top: auto;
-      order: 2;
-      max-width: 100%;
-      margin: 48px auto 0;
-    }
-
-    .svc-flap {
-      transform: rotateX(-100deg);
-    }
-
-    .svc-veil {
-      display: none;
+    .svc-list {
+      margin-bottom: -30svh;
     }
   }
 
@@ -1382,7 +919,7 @@
     background: var(--c);
     color: var(--agent-ink);
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 0.799rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     line-height: 1.3;
@@ -1442,7 +979,7 @@
     background: var(--c);
     color: var(--agent-ink);
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 0.799rem;
     font-weight: 500;
     letter-spacing: 0.06em;
     line-height: 1.4;
@@ -1488,7 +1025,7 @@
     -webkit-backdrop-filter: blur(14px);
     color: var(--text-2);
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 0.799rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -1633,8 +1170,8 @@
   /* Four-point star between marquee titles (Figma asset, 55% opacity baked in). */
   .icon-separator {
     display: block;
-    width: 22px;
-    height: 22px;
+    width: 14px;
+    height: 14px;
     flex-shrink: 0;
     background-color: var(--text);
     -webkit-mask: url("/assets/ui/icon-separator.svg") center / 100% 100% no-repeat;
@@ -1721,7 +1258,7 @@
     }
 
     .marquee-group li > span:first-child {
-      font-size: 24px !important;
+      font-size: 1.744rem !important;
     }
 
     .marquee-group .icon-separator {
