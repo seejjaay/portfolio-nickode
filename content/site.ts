@@ -3,6 +3,7 @@
 export const site = {
   name: "NICK.ODE",
   role: "Full Stack Developer",
+  bio: "CS student and freelance developer from Batangas. I build websites, apps and automations.",
   /* SEO. Canonical is the non-www host; point www at it with a redirect in the
      Vercel domain settings. */
   url: "https://cjnickode.com",

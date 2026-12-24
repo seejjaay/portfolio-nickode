@@ -1,0 +1,70 @@
+[
+  {
+    "id": "about",
+    "outfit": "jacket",
+    "lines": [
+      "Oh, hey, you scrolled! Good choice.",
+      "I'm CJ, just the smaller, pixel version.",
+      "I'm twenty, from Rosario, Batangas, and I study computer science.",
+      "But studying was never enough for me.",
+      "I like taking an idea that only lives in someone's head, and turning it into something you can actually click.",
+      "Stick around, I'll tell you how that's been going."
+    ]
+  },
+  {
+    "id": "services",
+    "outfit": "blazer",
+    "lines": [
+      "So what do I do with all that? It started with websites.",
+      "Then the ideas got bigger, and a page wasn't enough.",
+      "So I moved on to whole systems, the kind with accounts, dashboards and real data.",
+      "I care how they look, so I design them too.",
+      "And when work gets repetitive, I automate it.",
+      "Oh, and I make games, because sometimes software should just be fun."
+    ]
+  },
+  {
+    "id": "work",
+    "outfit": "hoodie",
+    "lines": [
+      "Now for the proof.",
+      "There's a clinic site where you can book a visit without even making an account.",
+      "There's a health app that keeps working when the internet doesn't.",
+      "There's an aid platform that makes sure help reaches real people.",
+      "And there's a sleepy cat that only you can protect, by drawing shapes in the air.",
+      "Yes, really. Go on, pick one."
+    ]
+  },
+  {
+    "id": "achievements",
+    "outfit": "barong",
+    "lines": [
+      "I didn't build all of that quietly in my room. I took some of it to hackathons.",
+      "At Batang Techno, our team built VeriFund and came home third runner up.",
+      "Another weekend, three of us built a medical workstation that runs entirely offline.",
+      "The certificates here are how I keep count, but the teammates are the part I remember."
+    ]
+  },
+  {
+    "id": "experience",
+    "outfit": "uniform",
+    "lines": [
+      "Along the way, I found people who made me better.",
+      "I'm a mentee at DysrupIT's AI Labs, and I volunteer on the backend for Devcon.",
+      "I manage ITEQs for our computer society at school, and I've coordinated for our student council.",
+      "Every one of them handed me a problem I didn't know how to solve yet.",
+      "Which is exactly why I said yes."
+    ]
+  },
+  {
+    "id": "contact",
+    "outfit": "polo",
+    "lines": [
+      "And that's the story so far.",
+      "The next chapter is blank on purpose.",
+      "Maybe it's your website, your system, or that idea you keep putting off.",
+      "Send me a message, and we'll write it together.",
+      "I'll be right here in the corner, waiting very patiently. Mostly."
+    ]
+  }
+]
