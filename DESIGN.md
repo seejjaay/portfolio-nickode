@@ -57,7 +57,7 @@ Suggested structure:
 /lib                 scroll.ts  motion.ts  theme.ts  canvas.ts  carousel.ts  contact.ts
                      mountain.ts  network.ts  useMarquee.ts  useModalDialog.ts
 /app/api/contact     POST route (section 7.8)
-/public/assets       hero/  mountain/  tech/  icons/  ui/  source/  (originals, untouched)
+/public/assets       about/  mountain/  tech/  icons/  ui/  source/  (originals, untouched)
 ```
 
 ---
@@ -168,25 +168,18 @@ Removed in the redesign: the site opens straight on the hero. No preloader or ov
 ## 7. Page: Home sections
 
 ### 7.1 Hero
-A **1440×900 stage** (aspect-ratio 16/10) positioned in percentages so all layers stay locked together. **Fit, no partial scroll:** the hero section is exactly `100svh` tall, so the next section never peeks in at the bottom. The stage is scaled to **fit** (contain) the viewport (width `min(100vw, 160svh)`), so the whole composition is always visible with nothing cropped: centered horizontally (on a viewport wider than 16:10 the page background shows at the sides) and sitting on the hero's bottom edge (on a viewport taller than 16:10 the spare height goes above, under the nav, so the photo's cut-off never floats). The role label is anchored to the **viewport** edge (with the gutter as inset), not to the stage. Layer order, back to front:
+Split, one screen. **Left:** role label, the `NICK.ODE` wordmark sized to its column (artwork), a two-line bio (`site.bio`), `See my work` and `Contact me`. **Right:** Bidot's playground with four teaser projects (Lokal.MD, VeriFund PH, Explore Amadeo, Pencil Whiskers). Under 1024px: text first, playground below.
 
-1. **Solid wordmark** `NICK.ODE`, `--text`, 24.8vw. At 1440: left 50px, top 301px (3.47vw, 33.4%).
-2. **Portrait cutout:** the sitting photo, grayscale, background removed. At 1440: left 18px, top 222px, width 1044px (1.25%, 24.7%, 72.5%). The face overlaps the middle letters (K and O); the body and hand sit in front of the letters.
-3. **Outline wordmark** on top, 1.5px stroke, no fill, **clipped to the portrait silhouette**. So where a letter crosses the person it shows as an outline over them; elsewhere the solid wordmark shows. **As built:** no SVG path; the silhouette is the grayscale cutout's own alpha, used as a CSS `mask` (`.hero-silhouette`), so the mask can never drift from the photo. Geometry is CSS variables in container units (`cqw`) on `.hero-stage`, so wordmark, portrait and mask stay locked. Cutouts are cropped from the source to Figma's framing and exported as 2088×1530 WebP (`hero-gray.webp`, `hero-color.webp`); the originals are untouched in `assets/source/`.
-4. **Role label** (Oswald, uppercase, tracked, small): top-left `[YOUR ROLE]` only. **Removed:** the top-right arrow, the bottom-left name, the bottom-right website and the scroll cue. The top-right corner and the whole bottom edge are empty (the burger floats top-right).
+#### 7.1.1 Bidot
+A 2D pixel robot (48×48 sprite, ×4, ×3 on a narrow playground): rounded metal body, screen face with `--bot-accent` eyes, two rotors, dangling legs. `lib/bidot.ts` draws him from the `--bot-*` tokens. He wears shades in the light theme.
 
-**Entrance (on load):** letters rise and fade in with a stagger, portrait fades in slowly.
+#### 7.1.2 Tricks (`components/hero/tricks.ts`)
+One at a time, changing every 8s or on a tap: **hologram** (beams the project video above him), **juggle** (cards orbit; pointing catches one), **delivery** (flies off and returns with the next card on a tether), **claw** (fishes a card from a pile). Cards are real links; previous, next and pause sit under the stage.
 
-**Hover color reveal (required):** the portrait is black and white by default. While the cursor is over the image, a **circle around the cursor shows the true color** of the photo.
-- Two stacked copies of the cutout: grayscale on the bottom, full color on top.
-- The color copy is revealed with a radial `mask-image` centered on the pointer: radius **about 140px** (100px on touch), soft feathered edge (about 40% falloff, no hard circle).
-- The circle grows from 0 to full radius in about 250ms on enter and shrinks back on leave. The center follows the pointer with lerp about 0.18 so it has a slight weight.
-- The color layer must stay **clipped to the silhouette**: color never spills onto the background or text, and the outline wordmark stays above it.
-- Touch: tap or drag reveals color under the finger and fades out about 600ms after release.
-- Reduced motion: show the circle immediately with no growth animation, no lerp.
-- Needs the **full-resolution color cutout** and its matching grayscale (assets, section 10).
-- Light mode: identical behavior; the cutout sits on paper.
-- Figma storyboard: board `77:230` (idle, hover, at the edge, light mode). It uses a real color crop of the photo for illustration; the build needs the full-resolution color and grayscale cutouts.
+#### 7.1.3 Interactions (`Playground.tsx`, sounds in `lib/sfx.ts`)
+Tap: loop and next trick. Four quick taps: dizzy; a third dizzy spell in 30s: sulks with his back turned. Drag: stretches. Fling: bounces off the edges. Shake while held: drops the cards. Rub with a mouse or long-press: happy, pixel hearts. 18s idle: rotors stop, sleeps; any pointer wakes him. Returning after 5s off screen, and switching to light, each get a sound. He makes only 8-bit sounds: no speech, no bubbles. Only Bidot captures touch, so the page scrolls normally. Reduced motion: no flying; one card, sounds only.
+
+---
 
 ### 7.2 About Me
 
@@ -294,6 +287,20 @@ Eyebrow `07 — CONTACT`. Oversized Oswald headline `LET'S WORK TOGETHER`, a sho
 
 ---
 
+### 7.10 Mini CJ, the narrator
+Home page only. Once the hero is out of view, a pixel CJ (`lib/minime.ts`, 40×56, ×3, ×1.5 on phones) stands bottom right and, 900ms after the visitor stops on a section, tells its part of the story (`content/narration.json`), once per visit, captioned a sentence at a time. Click to repeat; `Hide` sends them away.
+
+| Section | Outfit and pose |
+|---|---|
+| About | black jacket, white polo, waving |
+| What I offer | black blazer and tie, presenting |
+| What I've done | navy hoodie, sitting with a laptop |
+| Achievements | barong, holding a certificate |
+| Experience | La Salle uniform: cream-yellow short-sleeved polo, tucked in, no trim, no bag |
+| Contact | red polo, wired earphones, phone |
+
+**Voice:** recorded chipmunk clips in `public/voice` (`scripts/record-voice.ps1`, Windows voice "David" pitched up with ffmpeg). Re-record after editing the script. Sound is on by default (first play waits for a click or key press), one switch for clips and Bidot's beeps, remembered.
+
 ## 8. Page: Project Detail (`/projects/[slug]`)
 
 Same nav (Projects active), same background. Order of content:
@@ -321,7 +328,7 @@ Static page, same nav (How we could work active), same background, same conventi
 
 | Scene | Driver | Length | Section |
 |---|---|---|---|
-| Hero hover reveal | pointer | — | 7.1 |
+| Bidot | idle, pointer, click | loop 900ms | 7.1.1 |
 | Titles marquees | time | continuous | 7.3 |
 | Service cards stack | scroll, sticky | 4 screens | 7.3.1 |
 | Project carousel | arrows, swipe, keys | 560ms | 7.4 |
@@ -348,14 +355,13 @@ The pages other than home (`/process`, `/projects/[slug]`) get a light, scroll-a
 
 | Asset | Notes |
 |---|---|
-| Hero cutout (color + grayscale) | Sitting photo, background removed, transparent PNG/WebP, about 2000px wide. **The Figma file embeds a low-res grayscale version (580×425 upscaled); replace with the full-res originals.**  The mask comes from the cutout's own alpha, so no SVG path is needed |
 | About portrait | Standing photo, grayscale cutout. Pre-bake the 74×107 level grid to JSON |
 | Mountain illustration | Original ink art made for this project (no third-party license), **redrawn in the second batch** (streaks fixed): `mountain-ink-white.png/.svg` and `mountain-ink-dark.png/.svg`, 2400×1500, transparent background. Replace the old files in `public/assets/mountain/`. The art feeds the dust effect (7.7); no tiles are baked any more. The earlier stock sketch and the Kranjska Gora Triglav photo are **not** used |
 | Tech logos | Monochrome SVGs (SVG sprites, `currentColor`) |
 | Project covers, videos, screenshots, certificate images, event photos | Placeholders until the user supplies real ones |
 | Fonts | Oswald, Source Serif 4 via `next/font` |
 
-Optimize everything: AVIF/WebP, explicit dimensions, lazy-load below the fold, preload only the hero cutout and the two fonts.
+Optimize everything: AVIF/WebP, explicit dimensions, lazy-load below the fold, preload only the two fonts.
 
 ---
 
@@ -397,7 +403,7 @@ Site-level: name `NICK.ODE`, role, full name, website, email, location, socials,
 
 Figma shows 1440 desktop only. Rules for the rest:
 - Breakpoints: 640, 1024, 1280.
-- **Hero:** `100svh`, stage fits without cropping (7.1). Under 640px switch to the portrait composition (wordmark lower, photo below it filling to the hero's bottom); the role label stays in the viewport corner. The outline-over-silhouette trick only applies from 640px up (see 17).
+- **Hero:** split at 1024px and up; stacked below, text then playground, Bidot at 3× on a narrow playground (7.1).
 - **About:** portrait above text; dot grid scales, pointer radius 140px on touch.
 - **Network:** smaller (about 340px), touch-drag, labels on tap.
 - **Marquees:** same two rows, smaller cards, slower speed.
@@ -408,7 +414,7 @@ Figma shows 1440 desktop only. Rules for the rest:
 
 ### 12.1 Mobile frames (390 wide, dark and light)
 These frames are added to Figma beside the desktop ones (dark row and light row). Status: **to be drawn**; the rules below are the source until then. Gutter 24px, content width 342px. Type at 390: H2 36px, wordmark 24.8vw, body 17px.
-- **Hero:** portrait composition, `100svh`; role top-left, burger and theme toggle top-right.
+- **Hero:** `100svh`; role top-left, burger and theme toggle top-right, Bidot around the wordmark.
 - **About:** portrait frame full width (440:560), then eyebrow, title, paragraph, info panel as one column, full-width `DOWNLOAD CV`. 
 - **Titles divider:** two marquees, slower, smaller type.
 - **What can I offer:** one card per screen, video above the copy (7.3.1).
@@ -433,7 +439,7 @@ These frames are added to Figma beside the desktop ones (dark row and light row)
 - Canvas and 3D scenes get a text equivalent (`aria-label` summarizing, plus the logo list as visually hidden text).
 
 **Performance**
-- Targets: LCP under 2.5s on the hero cutout, 60fps scenes on a mid laptop. Cap devicePixelRatio at 2 for canvas/WebGL. Pause offscreen canvases and the starfield when not visible. Dispose three.js resources on unmount.
+- Targets: LCP under 2.5s on the hero wordmark, 60fps scenes on a mid laptop. Cap devicePixelRatio at 2 for canvas/WebGL. Pause offscreen canvases and the starfield when not visible. Dispose three.js resources on unmount.
 - Lazy-mount heavy scenes (network) as they approach the viewport.
 
 **Open decisions (ask the user before building each)**
@@ -457,14 +463,12 @@ File key `lyivE8qd8BlzVDRmFzWD2m`. Use `get_design_context` on these node IDs wh
 | Certificate modal, dark / light | `18:2` / `59:1832` |
 | Event modal, dark / light | `18:176` / `59:2006` |
 | Experience Item component set | `19:80` |
-| Hero portrait (masked) | `41:60` (inside Hero) |
 | About dot field | `42:59` (inside About portrait frame `5:3`) |
 | Storyboard: About wave transition | `31:59` |
 | Storyboard: laptop opens | `34:115` |
 | Storyboard: network grows | `37:203` |
 | Board: About dot portrait motion | `43:124` |
 | Board: Experience mountain disperse (dark states 01–04, light states 05–06) | `50:59` |
-| Board: Hero hover color reveal (4 states, includes light) | `77:230` |
 | Board: Intro NICK.ODE (cards 11–12 are light mode) | `54:173` |
 | Light mode tokens and rules | `59:2182` |
 | Colors variable collection | `VariableCollectionId:3:2` (modes Dark `3:0`, Light `59:0`) |
@@ -481,7 +485,7 @@ File key `lyivE8qd8BlzVDRmFzWD2m`. Use `get_design_context` on these node IDs wh
 Build in this order, checking each against Figma and the section above before moving on:
 1. Project scaffold, tokens, fonts, theme switching (dark/light), nav, footer.
 2. Space background.
-3. Hero static (all layers, mask) then hover color reveal.
+3. Hero: wordmark, then Bidot.
 4. About static.
 5. Titles divider.
 6. Achievements marquees and both modals.
@@ -512,7 +516,6 @@ Steps 1–12 are built and committed.
 
 **Acceptance checklist** (state after step 12; the unticked items need a person looking at a real browser)
 - [ ] Dark and light both pass a visual diff against the Figma frames at 1440.
-- [ ] Hero hover shows true color in a soft circle, clipped to the silhouette.
 - [ ] Every pinned scene releases cleanly and scrubs backwards.
 - [x] All motion has a `prefers-reduced-motion` fallback (every scene component checks it).
 - [ ] Keyboard: nav, marquee cards, modals, accordion, carousels are reachable and operable.
@@ -525,7 +528,7 @@ Steps 1–12 are built and committed.
 
 **Do:** stay monochrome, use big confident Oswald headlines with breathing room, keep the starfield visible, keep motion slow and eased, drive scenes by scroll progress, use tokens for every color.
 
-**Don't:** add accent colors beyond the service-card tints (7.3.1), use heavy shadows or tinted glassmorphism, add typefaces, crowd sections, hard-code `#fff`/`#000`, or colorize the mountain art (the hero's hover reveal is the one deliberate exception to "all images are grayscale").
+**Don't:** add accent colors beyond the service-card tints (7.3.1), use heavy shadows or tinted glassmorphism, add typefaces, crowd sections, hard-code `#fff`/`#000`, or colorize the mountain art.
 
 ---
 
@@ -536,8 +539,6 @@ Sections above are already edited in place; this is the one-stop list.
 **Departures from the original spec (deliberate)**
 - **Nav:** floating logo + burger drawer at every width instead of a top bar (5.2). Theme toggle is in the drawer footer.
 - **Titles divider:** marquees keep moving on hover (7.3).
-- **Hero mask:** the cutout's alpha, not an SVG path (7.1).
-- **Phone hero:** photo below the wordmark instead of behind it, so no outline-over-silhouette under 640px (7.1, 14).
 - **Network sphere:** Canvas 2D, not three.js; stays complete once finished (7.5).
 - **Achievements:** added `SEE MORE` filterable list (7.6).
 - **Mountain:** built with 221 baked tiles; **being replaced by the dust effect and a redrawn art set** (7.7, batch step 15–16).
@@ -546,7 +547,6 @@ Sections above are already edited in place; this is the one-stop list.
 - **Breakpoints in use:** Tailwind `sm` 640, `md` 768, `lg` 1024, plus a custom 900 for the carousel. The spec's 1280 is not used.
 
 **Mobile as built**
-- Hero: under 640px a portrait composition: wordmark lower (top 55cqw), photo **below** it (top 82cqw), filling down to the hero's bottom (height `min(110cqw, max(60cqw, 100svh - 82cqw))`, centred). Nothing overlaps there, so the outline-over-silhouette trick only shows from 640px up (a departure from 7.1, asked for 2026-10-30).
 - Experience accordion columns stack on narrow screens.
 - Reduced motion verified static at 1440 and 390.
 

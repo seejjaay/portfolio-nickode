@@ -26,6 +26,58 @@
   --tint-green-ink: #04291a;
   --tint-violet-ink: #170b3d;
   --tint-pink-ink: #3d0a20;
+  /* Bidot, the hero robot (DESIGN.md 7.1.1): a physical object, the same in both
+     themes. Metal and shadow ramps run dark to light. */
+  --bot-outline: #07080c;
+  --bot-metal-1: #4a5060;
+  --bot-metal-2: #7a8294;
+  --bot-metal-3: #aeb6c6;
+  --bot-metal-4: #dfe4ee;
+  --bot-metal-5: #ffffff;
+  --bot-dark-1: #141722;
+  --bot-dark-2: #222737;
+  --bot-dark-3: #343b50;
+  --bot-dark-4: #4a536c;
+  --bot-dark-5: #6b7594;
+  --bot-screen: #080b12;
+  --bot-accent: #6cc7ff;
+  --bot-rim: #5f87a6;
+  --bot-glint: #ffffff;
+  /* Mini CJ, the narrator's sprite (DESIGN.md 7.10), the same in both themes. */
+  --me-outline: #08080b;
+  --me-rim: #4c5066;
+  --me-skin: #e3ab7e;
+  --me-skin-shade: #c98d63;
+  --me-hair: #1c1b24;
+  --me-hair-light: #3a3848;
+  --me-black: #262833;
+  --me-black-deep: #15161d;
+  --me-black-light: #40445a;
+  --me-white: #f4f6fb;
+  --me-white-shade: #c3cad8;
+  --me-navy: #1d2d63;
+  --me-navy-deep: #121c40;
+  --me-navy-light: #30478f;
+  --me-barong: #e8dcba;
+  --me-barong-shade: #cbbd97;
+  --me-barong-light: #f8f0d8;
+  --me-uni: #ecd095;
+  --me-uni-shade: #d4b373;
+  --me-uni-light: #f7e3b4;
+  --me-red: #c22d38;
+  --me-red-shade: #8e1f28;
+  --me-red-light: #e4525a;
+  --me-gold: #c9a23a;
+  --me-steel: #8b93a5;
+  --me-steel-shade: #5b6272;
+  --me-frame: #c9d0dc;
+  --me-lens: #141620;
+  --me-glint: #8fa6d8;
+  --me-lip: #8a4142;
+  --me-blush: #dd9a86;
+  --me-screen: #6cc7ff;
+  --me-paper: #fdfaf0;
+  --me-ink: #05060a;
   /* Outlined type: light strokes on black render heavier in browsers than
      Figma's, so dark uses a thinner stroke. Measured against Figma's stills. */
   --outline-stroke: 0.5px;
@@ -192,73 +244,232 @@
     mask: url("/assets/ui/icon-download.svg") center / 100% 100% no-repeat;
   }
 
-  /* Clips its content to the hero cutout's silhouette (the cutout's alpha). */
-  /* Hero geometry variables: desktop is Figma's 1440x900 composition in cqw; on a
-     phone the stage is tall and the photo is bigger against a full-width wordmark. */
-  .hero-stage {
+  /* The hero playground (DESIGN.md 7.1): Playground.tsx places everything. */
+  .pg {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    user-select: none;
+  }
+
+  .pg-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: var(--cw, 360px);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-raised);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .pg-card[inert] {
+    pointer-events: none;
+  }
+
+  .pg-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  /* the hologram's light: a soft cone in his accent, with scan lines */
+  .pg-beam {
     position: absolute;
     inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--bot-accent) 18%, transparent) 3px 4px),
+      linear-gradient(to top, color-mix(in srgb, var(--bot-accent) 42%, transparent), color-mix(in srgb, var(--bot-accent) 6%, transparent));
+    opacity: 0;
+    transition: opacity 240ms linear;
+  }
+
+  .pg-rope {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 2px;
+    background: var(--text-muted);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .pg-rope[data-claw="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: -10px;
+    width: 18px;
+    height: 12px;
+    border: 2px solid var(--text-muted);
+    border-bottom: 0;
+  }
+
+  .pg-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
     overflow: hidden;
-    --wm-left: 3.4722cqw;
-    --wm-top: 20.9028cqw;
-    --wm-size: 24.8cqw;
-    --pt-left: 1.25cqw;
-    --pt-top: 15.4167cqw;
-    --pt-w: 72.5cqw;
-    --pt-h: 53.125cqw;
-    /* The photo is cut flat at the stage's bottom; fade the last 14% so it dissolves
-       into the page instead of ending on a hard line above About. The wordmark ends
-       at 77%, so it is untouched. */
-    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
-    mask-image: linear-gradient(to bottom, #000 86%, transparent);
+    pointer-events: none;
   }
 
-  /* Desktop: the whole 16:10 stage fits inside the 100svh hero (width
-     min(100%, 160svh)), centered horizontally and sitting on the bottom edge so
-     the photo's cut-off never floats; any spare height goes above, under the nav. */
-  @media (min-width: 40rem) {
-    .hero-stage {
-      --stage-w: min(100cqw, 160svh);
-      inset: auto;
-      bottom: 0;
-      left: calc((100cqw - var(--stage-w)) / 2);
-      width: var(--stage-w);
-      aspect-ratio: 16 / 10;
+  /* a pixel heart, rising */
+  .pg-heart {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    opacity: 0;
+    color: var(--tint-pink);
+    background: currentColor;
+    box-shadow:
+      -4px -4px 0 currentColor, 4px -4px 0 currentColor, -8px 0 0 currentColor, 8px 0 0 currentColor, -4px 0 0 currentColor,
+      4px 0 0 currentColor, 0 4px 0 currentColor, -4px 4px 0 currentColor, 4px 4px 0 currentColor, 0 8px 0 currentColor;
+    animation: pg-rise 1100ms linear both;
+  }
+
+  @keyframes pg-rise {
+    from {
+      opacity: 1;
+      translate: 0 0;
+    }
+    to {
+      opacity: 0;
+      translate: 0 -70px;
     }
   }
 
-  /* Phones: the photo sits under the wordmark (its line box ends at 78.6cqw) and
-     fills down to the hero's bottom, shrinking on short screens so the whole figure
-     stays in view. Nothing overlaps, so the outline wordmark only shows from 640px. */
+  .pg-nav {
+    display: grid;
+    height: 40px;
+    min-width: 40px;
+    cursor: pointer;
+    place-items: center;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-family: var(--font-display);
+    transition: border-color 120ms linear;
+  }
+
+  .pg-nav:hover {
+    border-color: var(--text);
+  }
+
+  .pg-pause,
+  .pg-sound {
+    padding: 0 14px;
+    white-space: nowrap;
+    font-size: var(--text-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Bidot the narrator, waiting in the bottom corner (DESIGN.md 7.10). Below the
+     nav and its drawer. Only its parts take clicks, never the empty space. */
+  .narrator {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 30;
+    display: flex;
+    max-width: min(320px, calc(100vw - 24px));
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  /* room under the footer, so he never sits on its links */
+  body:has(.narrator, .narrator-recall) footer {
+    padding-bottom: 220px;
+  }
+
+  .narrator-say {
+    border: 1px solid var(--text);
+    background: var(--bg);
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    pointer-events: auto;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity 180ms linear, translate 180ms var(--ease), visibility 0s 180ms;
+  }
+
+  .narrator-say[data-on] {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    transition: opacity 180ms linear, translate 180ms var(--ease);
+  }
+
+  .narrator-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .narrator-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .narrator-tools button,
+  .narrator-recall {
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    padding: 6px 10px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: var(--text-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+
+  .narrator-me {
+    width: 120px;
+    height: 168px;
+    flex-shrink: 0;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .narrator-recall {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 30;
+  }
+
   @media (max-width: 639px) {
-    .hero-stage {
-      --wm-left: 3.4722cqw;
-      --wm-top: 55cqw;
-      --wm-size: 24.8cqw;
-      --pt-top: 82cqw;
-      --pt-h: min(110cqw, max(60cqw, 100svh - 82cqw));
-      --pt-w: calc(var(--pt-h) * 2088 / 1530); /* the cutout's aspect */
-      --pt-left: calc(50cqw - var(--pt-w) * 0.72);
+    .narrator-me {
+      width: 60px;
+      height: 84px;
     }
   }
 
-  /* On phones the photo reaches the stage's bottom, so it carries the fade instead
-     of the stage: the last 16% of the cutout dissolves instead of ending on a line. */
-  @media (max-width: 639px) {
-    .hero-stage {
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    .hero-photo {
-      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent);
-      mask-image: linear-gradient(to bottom, #000 84%, transparent);
-    }
+  /* Bidot and his speech bubble. Dragging him must not scroll the page. */
+  .bidot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    cursor: grab;
+    touch-action: none;
   }
 
-  .hero-silhouette {
-    -webkit-mask: url("/assets/hero/hero-gray.webp") center / 100% 100% no-repeat;
-    mask: url("/assets/hero/hero-gray.webp") center / 100% 100% no-repeat;
+  .bidot:active {
+    cursor: grabbing;
   }
 
   /* Monochrome icons from /assets/icons, painted with currentColor. */
@@ -643,6 +854,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .pg-pause {
+      display: none;
+    }
+
     .pc-backdrop,
     .pc-marquee,
     .pc-fill {
